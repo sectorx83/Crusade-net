@@ -20,7 +20,8 @@
 ## Performance evidence
 - Added a sourced external benchmark landscape for Ray Data, Daft, Dask, Spark and Slurm.
 - Added separate graphs for matched Ray Data/Daft published workload times, Dask's documented scheduler-overhead guidance, and Crusade-net's internal synthetic reference simulation.
-- No cross-product universal speed ranking or real-hardware Crusade-net speedup is claimed.
+- Added a separate analytical single-PC versus multi-PC Crusade-net model, with compute-bound and communication-bound scaling graphs and CSV assumptions.
+- The model is illustrative only; no cross-product universal speed ranking or real-hardware Crusade-net speedup is claimed.
 
 ## Current limitations
 - Calibration currently accepts one aggregate timing per resource/node or directed link; no repeated-sample statistics or confidence intervals.

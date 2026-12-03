@@ -87,6 +87,18 @@ A defensible comparison protocol:
 6. Publish raw results, commands, configuration, hardware inventory and commit hashes.
 7. Report failures and regressions, not only the best run.
 
+## Single-PC versus Crusade-net cluster model
+
+The [single-PC/cluster comparison](single-pc-vs-cluster.md) shows an ordinary PC, the same PC with a hypothetical Crusade-net runtime, and multi-PC worker clusters. It includes compute-bound and communication-bound scaling graphs. **These are illustrative model outputs, not measured Crusade-net performance or a promise of speedup.** Installing a runtime on one PC does not create extra compute capacity; scaling requires real worker machines, and communication-heavy jobs may not benefit.
+
+![Single PC versus Crusade-net on one PC](graphs/single-pc-vs-crusade-net.svg)
+
+![Compute-bound cluster scaling](graphs/compute-bound-scaling.svg)
+
+![Communication-bound cluster scaling](graphs/communication-bound-scaling.svg)
+
+See the assumptions, equation, CSV and path to real validation in [single-pc-vs-cluster.md](single-pc-vs-cluster.md).
+
 ## Data files
 
 - `published-benchmarks.csv` — matched Ray Data vs Daft published timings.
