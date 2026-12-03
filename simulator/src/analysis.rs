@@ -65,15 +65,17 @@ pub fn analyze_sweep(records: &[SweepRecord]) -> Result<Vec<PolicySummary>, Stri
         *config_counts.entry("ALL".to_owned()).or_default() += 1;
 
         for record in group {
-            let key = (scenario.clone(), record.report.policy.clone());
-            if (record.report.makespan_ms - best).abs() <= 1e-9 {
-                *wins.entry(key.clone()).or_default() += 1;
-            }
-            if let Some(base) = fifo {
-                if base > 0.0 {
-                    deltas.entry(key).or_default().push(
-                        (record.report.makespan_ms - base) / base * 100.0,
-                    );
+            for scope in [scenario.clone(), "ALL".to_owned()] {
+                let key = (scope, record.report.policy.clone());
+                if (record.report.makespan_ms - best).abs() <= 1e-9 {
+                    *wins.entry(key.clone()).or_default() += 1;
+                }
+                if let Some(base) = fifo {
+                    if base > 0.0 {
+                        deltas.entry(key).or_default().push(
+                            (record.report.makespan_ms - base) / base * 100.0,
+                        );
+                    }
                 }
             }
         }
