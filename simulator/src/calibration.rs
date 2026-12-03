@@ -27,7 +27,7 @@ impl CalibrationProfile {
             let fields: Vec<&str> = line.split(',').map(str::trim).collect();
             let line_no = line_idx + 1;
             let measurement = match fields.as_slice() {
-                ["cpu" | "gpu" as resource, node, reference, measured] => {
+                [resource, node, reference, measured] if *resource == "cpu" || *resource == "gpu" => {
                     let reference_ms = parse_positive(reference, line_no, "reference task time")?;
                     let measured_ms = parse_positive(measured, line_no, "measured task time")?;
                     Measurement::Compute {
