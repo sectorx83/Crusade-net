@@ -10,29 +10,36 @@ cargo run -p crusade-net-simulator
 cargo run -p crusade-net-simulator -- --format=csv
 cargo run -p crusade-net-simulator -- --sweep > sweep.csv
 cargo run -p crusade-net-simulator -- --analyze-sweep > policy-summary.csv
+cargo run -p crusade-net-simulator -- --calibrate calibration.csv > calibrated-results.csv
 ```
 
-## Parameter sweep
+## Hardware calibration profiles
 
-The `--sweep` mode runs a deterministic Cartesian experiment across all nine workload families and all five scheduling policies. The current matrix contains 48 cluster/workload configurations per scenario and 2,160 policy observations in total.
+Calibration profiles let a researcher replace normalized node and link parameters with values derived from measurements on actual test machines. The simulator does not generate calibration data. You must measure the same representative CPU/GPU task and network transfer on the target hardware, record the observations, and retain the raw benchmark details separately.
 
-| Parameter | Values | Transformation |
-|---|---|---|
-| Link bandwidth | 0.5×, 1×, 2× | Multiplies every directed link's byte/ms capacity |
-| Link latency | 0.5×, 1× | Multiplies every directed link's latency |
-| CPU speed | 0.75×, 1.25× | Multiplies enabled and disabled CPU speed parameters |
-| GPU speed | 0.75×, 1.25× | Multiplies enabled and disabled GPU speed parameters |
-| Workload replicas | 1×, 2× | Duplicates the task DAG with isolated dependency IDs |
+The profile is headerless CSV with one record per measurement:
 
-Every output row records the scenario, all five parameter values, policy, makespan, sequential baseline, speedup, efficiency, aggregate utilization, transferred bytes, transfer service time, network queue wait, completed task count and scheduling decisions. The CSV header is stable and can be used by external analysis scripts. Redirect standard output to a file to retain the full matrix.
+```csv
+# resource,node-or-source,target-or-reference,measured,latency
+cpu,node-a,100.0,52.0
+gpu,node-b,100.0,18.0
+link,node-a,node-b,100000000,850.0,2.0
+```
 
-## Policy analysis
+Exact row formats:
+- `cpu,<node_id>,<reference_task_ms>,<measured_task_ms>`
+- `gpu,<node_id>,<reference_task_ms>,<measured_task_ms>`
+- `link,<from_node>,<to_node>,<bytes>,<elapsed_ms>,<measured_latency_ms>`
 
-The `--analyze-sweep` mode runs the same sweep and emits an aggregate CSV with one row per policy for the complete suite (`ALL`) and one row per policy for each workload family. It reports mean, median and nearest-rank p95 makespan; mean model-relative speedup and utilization; mean network queue wait; average makespan change relative to FIFO on matched parameter configurations; and the count/rate of configurations where a policy ties for the lowest makespan.
+CPU/GPU speed is scaled by reference task time divided by measured task time. Link bandwidth is estimated as bytes divided by elapsed time minus measured latency; the supplied latency replaces the model latency for that directed link. Reverse-direction links require their own measurements. Blank lines and lines beginning with `#` are ignored. Values must be finite and physically meaningful; unknown nodes/links and unsupported resource types are rejected.
 
-The FIFO comparison is paired by workload and every sweep parameter. Negative `mean_delta_vs_fifo_pct` indicates lower makespan than FIFO; positive values indicate higher makespan. A win is shared when multiple policies have makespans equal within a small numeric tolerance. This is descriptive analysis of the simulator's model, not statistical significance testing or measured hardware performance.
+The `--calibrate` command applies the profile to the built-in heterogeneous reference pipeline and reports all five scheduling policies. Profile identifiers therefore need to match that scenario's `node-a` and `node-b` nodes and directed links. This first calibration interface is intentionally narrow; it is a validation path for measured profiles, not an automatic hardware discovery agent.
 
-The replica axis increases task count while preserving each copy's internal dependency graph; it does not add cross-replica dependencies. Cluster topology and resource slot counts remain unchanged. All five policies are run against the exact same transformed cluster for each parameter point.
+## Parameter sweep and policy analysis
+
+The `--sweep` mode runs nine workload families across five policies and a 48-point Cartesian matrix: bandwidth (0.5×, 1×, 2×), latency (0.5×, 1×), CPU speed (0.75×, 1.25×), GPU speed (0.75×, 1.25×) and task-graph replicas (1×, 2×). This yields 2,160 policy observations.
+
+The `--analyze-sweep` mode reports per-policy mean, median and nearest-rank p95 makespan; model-relative speedup and utilization; network queue wait; matched makespan change against FIFO; and best-makespan wins including ties. It is descriptive model analysis, not statistical significance testing.
 
 ## Workload suite
 
@@ -48,18 +55,10 @@ The replica axis increases task count while preserving each copy's internal depe
 | `network-constrained` | Large inputs over a low-bandwidth link |
 | `reference-pipeline` | Original six-task comparison retained for continuity |
 
-## Network and data semantics
-
-- A task's external input is transferred from its declared input node to its selected execution node.
-- A task may declare `output_bytes`. That output is produced on the node where the task executes.
-- When a dependent task executes elsewhere, each nonzero dependency output is transferred to the consumer node before its computation begins.
-- Transfers on the same directed link are serialized in deterministic dispatch order. A later transfer waits until the link reservation is free; this is the model's shared-bandwidth contention approximation.
-- Transfers on different directed links may overlap. A task's data-ready time is the latest completion among its required link transfers.
-- `transfer_time_ms` sums link service times (latency plus serialization); `network_queue_wait_ms` sums waits for previously reserved links.
-- CPU/GPU utilization counts compute occupancy, not network waiting while a task's execution slot is reserved.
-
 ## Assumptions and limitations
 
-This is a simplified reservation model, not packet-level network simulation. It does not yet model multi-hop routing, dynamic fair-share bandwidth, full-duplex/shared physical-medium coupling, packet loss, retransmission, network topology changes, caching, data replication, eviction, memory pressure, failures, checkpointing or live membership. Link reservations are created in scheduler dispatch order, not by a separate network scheduler.
+The simulator models direct directed links with a simplified single-reservation server, not packet-level networking. It does not yet model multi-hop routing, dynamic fair-share bandwidth, physical-medium coupling, loss/retransmission, caching, memory pressure, failures, checkpointing or live membership.
 
-Node speed factors are normalized model parameters, not hardware measurements. Speedup compares makespan with the sum of reference task durations; it is synthetic and must not be presented as measured hardware performance. The sweep explores sensitivity inside this model; it does not establish real-world speedup or validate the model against physical machines. Calibrate with measured systems and credible baselines before drawing architectural conclusions.
+Calibration quality depends on benchmark representativeness, warm-up, thermal state, power limits, driver/runtime versions, background load, sample count and measurement methodology. A single timing is not a robust hardware profile. Repeat measurements, report dispersion, pin workload versions and preserve raw observations before using results for research claims. The current importer accepts one aggregate sample per entry and does not calculate confidence intervals.
+
+Synthetic speedups and normalized defaults are not physical measurements. Calibrated results are only as valid as their measurement inputs and model assumptions.

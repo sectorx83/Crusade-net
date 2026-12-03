@@ -1,5 +1,6 @@
 //! Deterministic discrete-event simulation for heterogeneous compute clusters.
 pub mod analysis;
+pub mod calibration;
 pub mod engine;
 pub mod metrics;
 pub mod model;

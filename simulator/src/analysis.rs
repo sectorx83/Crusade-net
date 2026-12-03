@@ -67,7 +67,7 @@ pub fn analyze_sweep(records: &[SweepRecord]) -> Result<Vec<PolicySummary>, Stri
         for record in group {
             let key = (scenario.clone(), record.report.policy.clone());
             if (record.report.makespan_ms - best).abs() <= 1e-9 {
-                *wins.entry(key).or_default() += 1;
+                *wins.entry(key.clone()).or_default() += 1;
             }
             if let Some(base) = fifo {
                 if base > 0.0 {

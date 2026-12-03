@@ -2,39 +2,37 @@
 
 **Phase:** 1 — formal model and simulator  
 **Release:** No software release  
-**Implementation status:** Deterministic simulator with nine workload families, five scheduling policies, dependency-output transfers, shared directed-link reservations, cost-aware placement estimates, reproducible parameter sweeps and matched-configuration policy analysis.
+**Implementation status:** Deterministic simulator with nine workload families, five scheduling policies, dependency-output transfers, shared directed-link reservations, reproducible parameter sweeps, matched policy analysis and an import path for measured calibration profiles.
 
 ## Implemented
 - Rust workspace and task/node/resource/link models.
-- Dependency-aware discrete-event execution.
-- Independent CPU/GPU slot accounting.
+- Dependency-aware discrete-event execution and CPU/GPU slot accounting.
 - FIFO, round-robin, capability-aware, locality-aware and cost-aware scheduling policies.
 - Nine deterministic workload scenarios.
-- External input transfer and task-produced intermediate data transfer.
+- External input and intermediate dependency-output transfers.
 - Same-direction link reservation and queue-wait accounting.
-- Standard scenario CSV mode.
-- Parameter sweep across bandwidth, latency, CPU/GPU speed and task-graph replication: 48 configurations per scenario, 2,160 policy observations.
-- Stable sweep CSV schema with workload parameters and execution metrics.
-- Analysis CSV with per-policy global and per-workload summaries, matched FIFO deltas, percentile makespan and shared best-policy counts.
-- Regression tests for graph replication, sweep determinism, paired policy analysis and tie handling.
+- Scenario CSV, parameter sweep CSV and matched policy-analysis CSV.
+- 48 parameter configurations per scenario, 2,160 policy observations.
+- Strict calibration CSV importer for measured CPU/GPU task times and directed-link throughput/latency.
+- Calibration validation for invalid values, unknown targets and unsupported node resources.
+- Calibrated reference-pipeline execution across all five policies.
 
 ## Current limitations
-- Same-direction links are serialized in dispatch order; this is not a packet-level or fair-share bandwidth model.
-- Opposite directions are independent; shared half-duplex media are not represented.
-- Direct links only; no multi-hop routing.
-- Intermediate outputs are modeled as copies, without caching, replication, eviction or memory accounting.
-- Link reservations are not dynamically rescheduled after admission.
-- Node speeds are normalized parameters, not measured hardware values.
-- Parameter sweep and policy analysis vary the current synthetic model; they do not calibrate it against hardware or establish statistical significance.
-- No failures, checkpointing, live membership, real worker runtime or GPU backend.
+- Calibration currently accepts one aggregate timing per resource/node or directed link; no repeated-sample statistics or confidence intervals.
+- Calibration command targets the built-in reference pipeline node/link IDs.
+- Benchmark methodology, workload representativeness and raw sample provenance must be managed externally.
+- Same-direction links are serialized in dispatch order; not a packet-level or fair-share network model.
+- Direct links only; no multi-hop routing, caching, memory pressure, failures, checkpointing or live membership.
+- Node speed factors and synthetic sweeps remain model parameters, not physical measurements.
+- No production coordinator, real worker runtime or GPU execution backend.
 
 ## Phase 1 exit criteria
-1. Compile and pass deterministic simulator tests. **Previously passed; analysis revision requires CI validation.**
-2. Validate dependency-cycle and invalid-topology handling. **Covered by tests.**
-3. Validate independent CPU/GPU slot accounting. **Covered by tests.**
-4. Exercise multiple workload families and machine-readable output. **Implemented.**
+1. Deterministic simulator tests and CI. **Previously passed for simulator/sweep; current analysis/calibration revision requires CI validation.**
+2. Validate invalid topology and dependency cycles. **Covered by tests.**
+3. Validate CPU/GPU resource accounting. **Covered by tests.**
+4. Exercise workload families and machine-readable output. **Implemented.**
 5. Model dependency outputs and shared-link contention. **First-order reservation model implemented.**
-6. Compare policies over repeatable parameter sweeps and matched summaries. **Implemented; current revision requires CI validation.**
-7. Calibrate simulation assumptions against measured hardware. **Not started.**
+6. Compare policies over repeatable sweeps and matched summaries. **Implemented.**
+7. Import measured hardware parameters. **Initial strict calibration profile path implemented; physical calibration experiments not yet performed.**
 
-No current result is a physical hardware benchmark. Synthetic model outputs are not evidence of real-world speedup.
+No current result is a physical hardware benchmark. Do not report a hardware speedup until calibrated measurements and validation against real execution are available.
