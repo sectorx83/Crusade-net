@@ -1,201 +1,170 @@
-                                 Apache License
-                           Version 2.0, January 2004
-                        http://www.apache.org/licenses/
+CRUSADE-NET COMMUNITY RESEARCH LICENSE
+Version 1.0 (CRL-1.0)
+Effective date: 3 December 2026
 
-   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+Copyright remains with the respective authors and other applicable rights holders.
 
-   1. Definitions.
+IMPORTANT NOTICE
+This is a custom, restrictive source-available licence. It is not an
+OSI-approved open-source licence. It is intended to permit public inspection
+and limited non-commercial research while reserving commercial use and
+redistribution for separate written permission. If you need rights beyond
+those expressly granted below, obtain written permission from the applicable
+copyright holder before exercising them.
 
-      "License" shall mean the terms and conditions for use, reproduction,
-      and distribution as defined by Sections 1 through 9 of this document.
+1. DEFINITIONS
 
-      "Licensor" shall mean the copyright owner or entity authorized by
-      the copyright owner that is granting the License.
+"Software" means the source code, object code, scripts and other software
+materials distributed with this licence.
 
-      "Legal Entity" shall mean the union of the acting entity and all
-      other entities that control, are controlled by, or are under common
-      control with that entity. For the purposes of this definition,
-      "control" means (i) the power, direct or indirect, to cause the
-      direction or management of such entity, whether by contract or
-      otherwise, or (ii) ownership of fifty percent (50%) or more of the
-      outstanding shares, or (iii) beneficial ownership of such entity.
+"Documentation" means the written specifications, diagrams, notes,
+benchmark descriptions and other documentation distributed with the
+Software.
 
-      "You" (or "Your") shall mean an individual or Legal Entity
-      exercising permissions granted by this License.
+"Project Materials" means the Software and Documentation, together.
 
-      "Source" form shall mean the preferred form for making modifications,
-      including but not limited to software source code, documentation
-      source, and configuration files.
+"Rights Holder" means the copyright holder or other person legally entitled
+to grant rights in the relevant Project Materials.
 
-      "Object" form shall mean any form resulting from mechanical
-      transformation or translation of a Source form, including but
-      not limited to compiled object code, generated documentation,
-      and conversions to other media types.
+"You" means the individual or legal entity exercising rights under this
+licence.
 
-      "Work" shall mean the work of authorship, whether in Source or
-      Object form, made available under the License, as indicated by a
-      copyright notice that is included in or attached to the work
-      (an example is provided in the Appendix below).
+"Commercial Use" means use primarily intended for or directed toward
+commercial advantage or monetary compensation, including use in a product or
+service offered for payment, paid consulting, or operation of a commercial
+service. Internal evaluation by a business is also Commercial Use.
 
-      "Derivative Works" shall mean any work, whether in Source or Object
-      form, that is based on (or derived from) the Work and for which the
-      editorial revisions, annotations, elaborations, or other modifications
-      represent, as a whole, an original work of authorship. For the purposes
-      of this License, Derivative Works shall not include works that remain
-      separable from, or merely link (or bind by name) to the interfaces of,
-      the Work and Derivative Works thereof.
+2. LIMITED PERMISSION
 
-      "Contribution" shall mean any work of authorship, including
-      the original version of the Work and any modifications or additions
-      to that Work or Derivative Works thereof, that is intentionally
-      submitted to Licensor for inclusion in the Work by the copyright owner
-      or by an individual or Legal Entity authorized to submit on behalf of
-      the copyright owner. For the purposes of this definition, "submitted"
-      means any form of electronic, verbal, or written communication sent
-      to the Licensor or its representatives, including but not limited to
-      communication on electronic mailing lists, source code control systems,
-      and issue tracking systems that are managed by, or on behalf of, the
-      Licensor for the purpose of discussing and improving the Work, but
-      excluding communication that is conspicuously marked or otherwise
-      designated in writing by the copyright owner as "Not a Contribution."
+Subject to all terms of this licence, each Rights Holder grants You a
+worldwide, non-exclusive, royalty-free, non-transferable permission to:
 
-      "Contributor" shall mean Licensor and any individual or Legal Entity
-      on behalf of whom a Contribution has been received by Licensor and
-      subsequently incorporated within the Work.
+(a) view and read the Project Materials made publicly available by the
+    project;
+(b) download and make copies reasonably necessary for personal, private,
+    non-commercial study and research;
+(c) run the Software for personal, private, non-commercial experimentation;
+and
+(d) modify a private copy of the Software solely for personal,
+    non-commercial research and experimentation.
 
-   2. Grant of Copyright License. Subject to the terms and conditions of
-      this License, each Contributor hereby grants to You a perpetual,
-      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
-      copyright license to reproduce, prepare Derivative Works of,
-      publicly display, publicly perform, sublicense, and distribute the
-      Work and such Derivative Works in Source or Object form.
+This permission does not authorize publication, distribution, sublicensing,
+or Commercial Use of the Project Materials or modified versions.
 
-   3. Grant of Patent License. Subject to the terms and conditions of
-      this License, each Contributor hereby grants to You a perpetual,
-      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
-      (except as stated in this section) patent license to make, have made,
-      use, offer to sell, sell, import, and otherwise transfer the Work,
-      where such license applies only to those patent claims licensable
-      by such Contributor that are necessarily infringed by their
-      Contribution(s) alone or by combination of their Contribution(s)
-      with the Work to which such Contribution(s) was submitted. If You
-      institute patent litigation against any entity (including a
-      cross-claim or counterclaim in a lawsuit) alleging that the Work
-      or a Contribution incorporated within the Work constitutes direct
-      or contributory patent infringement, then any patent licenses
-      granted to You under this License for that Work shall terminate
-      as of the date such litigation is filed.
+3. RESTRICTIONS
 
-   4. Redistribution. You may reproduce and distribute copies of the
-      Work or Derivative Works thereof in any medium, with or without
-      modifications, and in Source or Object form, provided that You
-      meet the following conditions:
+Unless the applicable Rights Holder gives You prior written permission, You
+must not:
 
-      (a) You must give any other recipients of the Work or
-          Derivative Works a copy of this License; and
+(a) use the Project Materials for Commercial Use;
+(b) sell, rent, lease, sublicense, publish, distribute, or otherwise make
+    the Project Materials available to another person, whether in original
+    or modified form;
+(c) publish or distribute modified versions, forks, ports, substantial
+    excerpts, or derivative works;
+(d) incorporate any Project Materials into a product, service, hosted
+    offering, or other work that You distribute or make available to others;
+(e) remove or alter copyright, licence, or attribution notices included in
+    the Project Materials; or
+(f) claim that You are the project, an official project representative, or
+    an authorized distributor.
 
-      (b) You must cause any modified files to carry prominent notices
-          stating that You changed the files; and
+For clarity, merely accessing the public repository through its hosting
+platform is permitted. Platform-specific terms may separately govern
+features such as forking, caching, and displaying repository content. This
+licence does not grant rights beyond those platform terms and the express
+permissions above.
 
-      (c) You must retain, in the Source form of any Derivative Works
-          that You distribute, all copyright, patent, trademark, and
-          attribution notices from the Source form of the Work,
-          excluding those notices that do not pertain to any part of
-          the Derivative Works; and
+4. ATTRIBUTION
 
-      (d) If the Work includes a "NOTICE" text file as part of its
-          distribution, then any Derivative Works that You distribute must
-          include a readable copy of the attribution notices contained
-          within such NOTICE file, excluding those notices that do not
-          pertain to any part of the Derivative Works, in at least one
-          of the following places: within a NOTICE text file distributed
-          as part of the Derivative Works; within the Source form or
-          documentation, if provided along with the Derivative Works; or,
-          within a display generated by the Derivative Works, if and
-          wherever such third-party notices normally appear. The contents
-          of the NOTICE file are for informational purposes only and
-          do not modify the License. You may add Your own attribution
-          notices within Derivative Works that You distribute, alongside
-          or as an addendum to the NOTICE text from the Work, provided
-          that such additional attribution notices cannot be construed
-          as modifying the License.
+All permitted private copies must retain existing copyright and licence
+notices. Where a written research report discusses or relies materially on
+the Project Materials, You must identify the project as "Crusade-net" and
+provide the repository URL:
 
-      You may add Your own copyright statement to Your modifications and
-      may provide additional or different license terms and conditions
-      for use, reproduction, or distribution of Your modifications, or
-      for any such Derivative Works as a whole, provided Your use,
-      reproduction, and distribution of the Work otherwise complies with
-      the conditions stated in this License.
+https://github.com/sectorx83/Crusade-net
 
-   5. Submission of Contributions. Unless You explicitly state otherwise,
-      any Contribution intentionally submitted for inclusion in the Work
-      by You to the Licensor shall be under the terms and conditions of
-      this License, without any additional terms or conditions.
-      Notwithstanding the above, nothing herein shall supersede or modify
-      the terms of any separate license agreement you may have executed
-      with Licensor regarding such Contributions.
+Attribution does not grant permission to publish Project Materials or
+modified versions.
 
-   6. Trademarks. This License does not grant permission to use the trade
-      names, trademarks, service marks, or product names of the Licensor,
-      except as required for reasonable and customary use in describing the
-      origin of the Work and reproducing the content of the NOTICE file.
+5. THIRD-PARTY MATERIALS
 
-   7. Disclaimer of Warranty. Unless required by applicable law or
-      agreed to in writing, Licensor provides the Work (and each
-      Contributor provides its Contributions) on an "AS IS" BASIS,
-      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
-      implied, including, without limitation, any warranties or conditions
-      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
-      PARTICULAR PURPOSE. You are solely responsible for determining the
-      appropriateness of using or redistributing the Work and assume any
-      risks associated with Your exercise of permissions under this License.
+Some files may be subject to separate third-party licences, notices, or
+terms. This licence does not replace or override those terms, and it grants
+no rights in third-party materials beyond rights the relevant Rights Holder
+has authority to grant. You are responsible for reviewing applicable
+notices before use.
 
-   8. Limitation of Liability. In no event and under no legal theory,
-      whether in tort (including negligence), contract, or otherwise,
-      unless required by applicable law (such as deliberate and grossly
-      negligent acts) or agreed to in writing, shall any Contributor be
-      liable to You for damages, including any direct, indirect, special,
-      incidental, or consequential damages of any character arising as a
-      result of this License or out of the use or inability to use the
-      Work (including but not limited to damages for loss of goodwill,
-      work stoppage, computer failure or malfunction, or any and all
-      other commercial damages or losses), even if such Contributor
-      has been advised of the possibility of such damages.
+6. CONTRIBUTIONS
 
-   9. Accepting Warranty or Additional Liability. While redistributing
-      the Work or Derivative Works thereof, You may choose to offer,
-      and charge a fee for, acceptance of support, warranty, indemnity,
-      or other liability obligations and/or rights consistent with this
-      License. However, in accepting such obligations, You may act only
-      on Your own behalf and on Your sole responsibility, not on behalf
-      of any other Contributor, and only if You agree to indemnify,
-      defend, and hold each Contributor harmless for any liability
-      incurred by, or claims asserted against, such Contributor by reason
-      of your accepting any such warranty or additional liability.
+Unless a contribution is accompanied by a different written agreement, a
+person submitting code, documentation, or other material specifically for
+inclusion in this project grants the project maintainer and the project
+Rights Holders a perpetual, worldwide, non-exclusive, royalty-free
+permission to reproduce, modify, and distribute that contribution as part
+of the Project Materials under this licence.
 
-   END OF TERMS AND CONDITIONS
+The contributor retains ownership of their contribution and confirms that
+they have the authority to make the contribution and grant this permission.
+Do not submit material that You do not have the right to contribute.
 
-   APPENDIX: How to apply the Apache License to your work.
+7. TRADEMARKS AND PROJECT IDENTITY
 
-      To apply the Apache License to your work, attach the following
-      boilerplate notice, with the fields enclosed by brackets "[]"
-      replaced with your own identifying information. (Don't include
-      the brackets!)  The text should be enclosed in the appropriate
-      comment syntax for the file format. We also recommend that a
-      file or class name and description of purpose be included on the
-      same "printed page" as the copyright notice for easier
-      identification within third-party archives.
+This licence does not grant permission to use the names "Crusade-net",
+"GHOSTNET", associated logos, or other project branding as a trademark,
+service mark, or endorsement. Nominative reference to identify the project
+is permitted, provided it does not imply affiliation or endorsement.
 
-   Copyright [yyyy] [name of copyright owner]
+8. NO PATENT GRANT OR PATENT ASSERTION
 
-   Licensed under the Apache License, Version 2.0 (the "License");
-   you may not use this file except in compliance with the License.
-   You may obtain a copy of the License at
+This licence grants no express patent licence. No statement in this licence
+asserts that the Project Materials or any associated concept is novel,
+patentable, patented, or the subject of a pending patent application.
+Any patent rights, if they exist, remain subject to applicable law and
+separate written agreements.
 
-       http://www.apache.org/licenses/LICENSE-2.0
+9. DISCLAIMER OF WARRANTY
 
-   Unless required by applicable law or agreed to in writing, software
-   distributed under the License is distributed on an "AS IS" BASIS,
-   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-   See the License for the specific language governing permissions and
-   limitations under the License.
+TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, THE PROJECT MATERIALS
+ARE PROVIDED "AS IS" AND "AS AVAILABLE", WITHOUT WARRANTIES OR CONDITIONS
+OF ANY KIND, WHETHER EXPRESS, IMPLIED, STATUTORY, OR OTHERWISE, INCLUDING
+WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE,
+TITLE, NON-INFRINGEMENT, ACCURACY, OR THAT THE SOFTWARE WILL BE
+UNINTERRUPTED, SECURE, OR ERROR-FREE.
+
+10. LIMITATION OF LIABILITY
+
+TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, NO RIGHTS HOLDER,
+CONTRIBUTOR, OR PROJECT MAINTAINER WILL BE LIABLE FOR ANY INDIRECT,
+INCIDENTAL, SPECIAL, EXEMPLARY, PUNITIVE, OR CONSEQUENTIAL DAMAGES, OR
+FOR ANY LOSS OF DATA, PROFITS, REVENUE, GOODWILL, OR BUSINESS
+INTERRUPTION, ARISING OUT OF OR RELATING TO THE PROJECT MATERIALS OR
+THIS LICENCE, UNDER ANY LEGAL THEORY, EVEN IF ADVISED OF THE POSSIBILITY
+OF SUCH DAMAGE.
+
+Nothing in this licence excludes or limits liability where such exclusion
+or limitation is prohibited by applicable law.
+
+11. TERMINATION
+
+Your permissions under this licence terminate automatically if You
+materially breach its terms. Where the breach is capable of remedy, the
+Rights Holder may reinstate the permissions by written notice after the
+breach is remedied. Termination does not affect rights or obligations that
+by their nature are intended to survive.
+
+12. GENERAL
+
+This licence is the complete statement of the permissions it grants for
+the Project Materials, unless a separate written agreement applies. If any
+provision is held unenforceable, it will be limited to the minimum extent
+necessary and the remaining provisions will continue to apply.
+
+No failure to enforce a provision is a waiver of that provision. Any
+additional permission or exception must be given in writing by the
+applicable Rights Holder.
+
+The interpretation and enforceability of this licence depend on applicable
+law. No governing-law or jurisdiction clause is selected by this template.
+
+END OF CRUSADE-NET COMMUNITY RESEARCH LICENSE
