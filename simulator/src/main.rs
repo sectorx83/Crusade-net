@@ -1,20 +1,36 @@
-use crusade_net_simulator::scenarios::heterogeneous_pipeline;
+use crusade_net_simulator::scenarios::workload_suite;
 use crusade_net_simulator::{simulate, SchedulingPolicy};
 
 fn main() {
-    let cluster = heterogeneous_pipeline();
+    let csv = std::env::args().skip(1).any(|arg| arg == "--format=csv" || arg == "--csv");
     let policies = [
         SchedulingPolicy::Fifo,
         SchedulingPolicy::RoundRobin,
         SchedulingPolicy::CapabilityAware,
         SchedulingPolicy::LocalityAware,
     ];
-    for policy in policies {
-        match simulate(&cluster, policy) {
-            Ok(report) => println!("{}", report.to_json()),
-            Err(error) => {
-                eprintln!("simulation failed for {}: {}", policy.name(), error);
-                std::process::exit(1);
+
+    if csv {
+        println!("scenario,policy,makespan_ms,sequential_baseline_ms,speedup,efficiency,aggregate_utilization,transferred_bytes,transfer_time_ms,completed_tasks,scheduling_decisions");
+    }
+
+    for (scenario_name, cluster) in workload_suite() {
+        for policy in policies {
+            match simulate(&cluster, policy) {
+                Ok(report) if csv => println!(
+                    "{},{},{:.3},{:.3},{:.4},{:.4},{:.4},{},{:.3},{},{}",
+                    scenario_name, report.policy, report.makespan_ms, report.sequential_baseline_ms,
+                    report.speedup, report.efficiency, report.aggregate_utilization,
+                    report.transferred_bytes, report.transfer_time_ms, report.completed_tasks,
+                    report.scheduling_decisions
+                ),
+                Ok(report) => {
+                    println!("{{\"scenario\":\"{}\",\"report\":{}}}", scenario_name, report.to_json());
+                }
+                Err(error) => {
+                    eprintln!("simulation failed for {} / {}: {}", scenario_name, policy.name(), error);
+                    std::process::exit(1);
+                }
             }
         }
     }
