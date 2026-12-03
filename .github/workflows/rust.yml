@@ -1,0 +1,20 @@
+name: Rust simulator checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Install stable Rust
+        uses: dtolnay/rust-toolchain@stable
+      - name: Run simulator tests
+        run: cargo test --workspace
+      - name: Run reference experiment
+        run: cargo run -p crusade-net-simulator

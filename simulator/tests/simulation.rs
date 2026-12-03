@@ -1,5 +1,5 @@
 use crusade_net_simulator::scenarios::heterogeneous_pipeline;
-use crusade_net_simulator::{simulate, Cluster, Link, Node, ResourceKind, SchedulingPolicy, Task};
+use crusade_net_simulator::{simulate, Cluster, Node, ResourceKind, SchedulingPolicy, Task};
 
 #[test]
 fn all_baseline_policies_complete_reference_workload() {
@@ -65,7 +65,7 @@ fn missing_network_path_is_reported() {
     let cluster = Cluster {
         nodes: vec![
             Node { id: "a".into(), cpu_slots: 1, gpu_slots: 0, cpu_speed: 1.0, gpu_speed: 1.0, memory_bytes: 1024 },
-            Node { id: "b".into(), cpu_slots: 1, gpu_slots: 0, cpu_speed: 1.0, gpu_speed: 1.0, memory_bytes: 1024 },
+            Node { id: "b".into(), cpu_slots: 1, gpu_slots: 0, cpu_speed: 2.0, gpu_speed: 1.0, memory_bytes: 1024 },
         ],
         links: vec![],
         tasks: vec![Task { id: 0, duration_ms: 10.0, resource: ResourceKind::Cpu, dependencies: vec![], input_bytes: 100, input_node: Some("a".into()) }],
