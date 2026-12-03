@@ -1,0 +1,6 @@
+benchmark,workload,system_a,system_a_version,system_a_mean_seconds,system_a_stddev_seconds,system_b,system_b_version,system_b_mean_seconds,system_b_stddev_seconds,runs,source_url,notes
+ray-data-vs-daft,image-classification,Daft,0.6.2,195.3,2.5,Ray Data,2.50,111.2,1.2,4,https://docs.ray.io/en/latest/data/benchmark.html,"800k ImageNet images; same workload comparison"
+ray-data-vs-daft,document-embedding,Daft,0.6.2,51.3,1.3,Ray Data,2.50,29.4,0.8,4,https://docs.ray.io/en/latest/data/benchmark.html,"10k PDF documents; same workload comparison"
+ray-data-vs-daft,audio-transcription,Daft,0.6.2,510.5,10.4,Ray Data,2.50,312.6,3.1,4,https://docs.ray.io/en/latest/data/benchmark.html,"113,800 Common Voice audio files; same workload comparison"
+ray-data-vs-daft,video-object-detection,Daft,0.6.2,735.3,7.6,Ray Data,2.50,623.0,1.4,4,https://docs.ray.io/en/latest/data/benchmark.html,"10k video frames; same workload comparison"
+ray-data-vs-daft,large-image-embedding,Daft,0.6.2,752.75,5.5,Ray Data,2.50,105.81,0.79,4,https://docs.ray.io/en/latest/data/benchmark.html,"4 TiB image dataset; different cluster composition from other workloads"

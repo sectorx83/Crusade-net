@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="520" viewBox="0 0 1000 520" role="img" aria-labelledby="title desc">
+<title id="title">Dask documented approximate scheduler overhead</title><desc id="desc">Shared-memory threaded scheduler around 200 microseconds per task; distributed scheduler around 1000 microseconds per task.</desc>
+<rect width="1000" height="520" fill="#0b1220"/><text x="56" y="60" fill="#f8fafc" font-family="Inter,Arial" font-size="28" font-weight="700">Dask scheduler overhead guidance</text><text x="56" y="92" fill="#94a3b8" font-family="Inter,Arial" font-size="15">Approximate documented overhead per task · microseconds</text>
+<g font-family="Inter,Arial" fill="#cbd5e1" font-size="16"><text x="56" y="190">Shared-memory threaded scheduler</text><text x="56" y="330">Distributed scheduler</text></g>
+<rect x="400" y="154" width="120" height="54" rx="8" fill="#22d3ee"/><rect x="400" y="294" width="600" height="54" rx="8" fill="#64748b"/>
+<g font-family="Inter,Arial" fill="#f8fafc" font-size="18" font-weight="700"><text x="535" y="188">≈ 200 µs</text><text x="875" y="328">≈ 1,000 µs</text></g>
+<text x="56" y="430" fill="#94a3b8" font-family="Inter,Arial" font-size="13">Different scheduler modes and contexts; not a controlled head-to-head benchmark.</text><text x="56" y="455" fill="#94a3b8" font-family="Inter,Arial" font-size="13">Sources: docs.dask.org/en/stable/shared.html · distributed.dask.org/en/stable/efficiency.html</text></svg>

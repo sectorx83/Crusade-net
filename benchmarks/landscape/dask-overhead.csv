@@ -1,0 +1,3 @@
+scheduler_mode,documented_approx_overhead_microseconds_per_task,source_url,notes
+Dask shared-memory threaded scheduler,200,https://docs.dask.org/en/stable/shared.html,"Approximate scheduler overhead; depends on task graph and execution mode"
+Dask distributed scheduler,1000,https://distributed.dask.org/en/stable/efficiency.html,"Documentation says about one millisecond per task/Future; approximate guidance, not a controlled head-to-head test"

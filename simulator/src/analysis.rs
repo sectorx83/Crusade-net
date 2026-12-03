@@ -179,9 +179,9 @@ mod tests {
     #[test]
     fn matched_analysis_reports_fifo_delta_and_shared_wins() {
         let records = vec![
-            record("cpu", "FIFO", 100.0),
-            record("cpu", "Cost-aware", 80.0),
-            record("cpu", "Locality-aware", 80.0),
+            record("cpu", "fifo", 100.0),
+            record("cpu", "cost-aware", 80.0),
+            record("cpu", "locality-aware", 80.0),
         ];
         let rows = analyze_sweep(&records).unwrap();
         let cost = rows.iter().find(|r| r.scope == "ALL" && r.policy == "cost-aware").unwrap();

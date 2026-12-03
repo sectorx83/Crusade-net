@@ -1,0 +1,5 @@
+scenario,policy,makespan_ms,model_relative_speedup,aggregate_utilization,source_revision,measurement_class
+reference-six-task,FIFO,462.800,2.3552,0.2332,96c7ed859e3a80c5b2a26187e32a001befd48453,synthetic-discrete-event-simulation
+reference-six-task,Round-robin,462.800,2.3552,0.2332,96c7ed859e3a80c5b2a26187e32a001befd48453,synthetic-discrete-event-simulation
+reference-six-task,Capability-aware,241.657,4.5105,0.2957,96c7ed859e3a80c5b2a26187e32a001befd48453,synthetic-discrete-event-simulation
+reference-six-task,Locality-aware,241.657,4.5105,0.2957,96c7ed859e3a80c5b2a26187e32a001befd48453,synthetic-discrete-event-simulation

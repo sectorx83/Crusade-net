@@ -17,6 +17,11 @@
 - Calibration validation for invalid values, unknown targets and unsupported node resources.
 - Calibrated reference-pipeline execution across all five policies.
 
+## Performance evidence
+- Added a sourced external benchmark landscape for Ray Data, Daft, Dask, Spark and Slurm.
+- Added separate graphs for matched Ray Data/Daft published workload times, Dask's documented scheduler-overhead guidance, and Crusade-net's internal synthetic reference simulation.
+- No cross-product universal speed ranking or real-hardware Crusade-net speedup is claimed.
+
 ## Current limitations
 - Calibration currently accepts one aggregate timing per resource/node or directed link; no repeated-sample statistics or confidence intervals.
 - Calibration command targets the built-in reference pipeline node/link IDs.

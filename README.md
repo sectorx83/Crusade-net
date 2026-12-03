@@ -11,7 +11,7 @@
 [![CI](https://img.shields.io/github/actions/workflow/status/sectorx83/Crusade-net/rust.yml?branch=main&style=flat-square&label=CI)](https://github.com/sectorx83/Crusade-net/actions)
 [![License](https://img.shields.io/badge/license-CRL--1.0-475569?style=flat-square)](LICENSE)
 
-**[Architecture](docs/architecture/overview.md) · [Research agenda](docs/research/agenda.md) · [Roadmap](docs/roadmap/README.md) · [Benchmark report](benchmarks/results/phase-one-reference-scenario.md)**
+**[Architecture](docs/architecture/overview.md) · [Research agenda](docs/research/agenda.md) · [Roadmap](docs/roadmap/README.md) · [Performance landscape](benchmarks/landscape/README.md) · [Benchmark report](benchmarks/results/phase-one-reference-scenario.md)**
 
 </div>
 
