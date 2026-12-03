@@ -1,5 +1,6 @@
 [package]
 name = "crusade-net-simulator"
+default-run = "crusade-sim"
 version = "0.1.0"
 edition = "2021"
 description = "Deterministic discrete-event simulator for heterogeneous Crusade-net clusters"
