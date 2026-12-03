@@ -18,3 +18,8 @@ jobs:
         run: cargo test --workspace
       - name: Run multi-workload CSV experiment
         run: cargo run -p crusade-net-simulator -- --format=csv
+
+      - name: Run parameter sweep and verify CSV row count
+        run: |
+          cargo run -p crusade-net-simulator -- --sweep > sweep.csv
+          test "$(wc -l < sweep.csv)" -eq 2161
