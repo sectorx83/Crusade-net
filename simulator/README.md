@@ -24,7 +24,7 @@ cargo run -p crusade-net-simulator -- --format=csv
 | `network-constrained` | Large inputs over a low-bandwidth link |
 | `reference-pipeline` | Original six-task comparison retained for continuity |
 
-Each scenario runs under FIFO, round-robin, capability-aware and locality-aware policies.
+Each scenario runs under FIFO, round-robin, capability-aware, locality-aware and cost-aware policies.
 
 ## Network and data semantics
 

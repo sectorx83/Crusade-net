@@ -60,7 +60,7 @@ pub fn simulate(cluster: &Cluster, policy: SchedulingPolicy) -> Result<Simulatio
         while i < remaining.len() {
             let task = remaining[i];
             if !task_is_ready(task, &completed) { i += 1; continue; }
-            if let Some((node_idx, slot)) = choose_node(cluster, task, &available, policy, &mut cursor) {
+            if let Some((node_idx, slot)) = choose_node(cluster, task, &available, policy, &mut cursor, &completed_locations, now, &link_available_at) {
                 let target = &cluster.nodes[node_idx].id;
                 let mut required_by_link: HashMap<usize, u64> = HashMap::new();
 

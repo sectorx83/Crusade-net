@@ -2,13 +2,13 @@
 
 **Phase:** 1 — formal model and simulator  
 **Release:** No software release  
-**Implementation status:** Deterministic simulator with multi-family workloads, CSV output, dependency-output transfers and shared directed-link reservations. CI validation is pending for this revision.
+**Implementation status:** Deterministic simulator with multi-family workloads, CSV output, dependency-output transfers and shared directed-link reservations. Cost-aware placement policy added; CI validation is pending for this revision.
 
 ## Implemented
 - Rust workspace and task/node/resource/link models.
 - Dependency-aware discrete-event execution.
 - Independent CPU/GPU slot accounting.
-- FIFO, round-robin, capability-aware and locality-aware baseline policies.
+- FIFO, round-robin, capability-aware, locality-aware and cost-aware scheduling policies.
 - Nine deterministic workload scenarios.
 - External input transfer and task-produced intermediate data transfer.
 - Same-direction link reservation and queue-wait accounting.

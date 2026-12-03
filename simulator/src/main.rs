@@ -8,6 +8,7 @@ fn main() {
         SchedulingPolicy::RoundRobin,
         SchedulingPolicy::CapabilityAware,
         SchedulingPolicy::LocalityAware,
+        SchedulingPolicy::CostAware,
     ];
 
     if csv {

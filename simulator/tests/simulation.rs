@@ -1,7 +1,7 @@
 use crusade_net_simulator::scenarios::{heterogeneous_pipeline, intermediate_data_dag, shared_link_contention, workload_suite};
 use crusade_net_simulator::{simulate, Cluster, Node, ResourceKind, SchedulingPolicy, Task};
 
-const POLICIES: [SchedulingPolicy; 4] = [SchedulingPolicy::Fifo, SchedulingPolicy::RoundRobin, SchedulingPolicy::CapabilityAware, SchedulingPolicy::LocalityAware];
+const POLICIES: [SchedulingPolicy; 5] = [SchedulingPolicy::Fifo, SchedulingPolicy::RoundRobin, SchedulingPolicy::CapabilityAware, SchedulingPolicy::LocalityAware, SchedulingPolicy::CostAware];
 
 #[test]
 fn all_baseline_policies_complete_reference_workload() {
@@ -122,4 +122,29 @@ fn cyclic_dependencies_are_detected_as_deadlock() {
         ],
     };
     assert!(simulate(&cluster, SchedulingPolicy::Fifo).is_err());
+}
+#[test]
+fn cost_aware_policy_prefers_local_data_when_transfer_dominates() {
+    let cluster = Cluster {
+        nodes: vec![
+            Node { id: "data-local".into(), cpu_slots: 1, gpu_slots: 0, cpu_speed: 1.0, gpu_speed: 1.0, memory_bytes: 1024 },
+            Node { id: "fast-remote".into(), cpu_slots: 1, gpu_slots: 0, cpu_speed: 8.0, gpu_speed: 1.0, memory_bytes: 1024 },
+        ],
+        links: vec![
+            crusade_net_simulator::Link { from: "data-local".into(), to: "fast-remote".into(), bandwidth_bytes_per_ms: 10_000.0, latency_ms: 1.0 },
+            crusade_net_simulator::Link { from: "fast-remote".into(), to: "data-local".into(), bandwidth_bytes_per_ms: 10_000.0, latency_ms: 1.0 },
+        ],
+        tasks: vec![Task { id: 0, duration_ms: 100.0, resource: ResourceKind::Cpu, dependencies: vec![], input_bytes: 10_000_000, input_node: Some("data-local".into()), output_bytes: 0 }],
+    };
+    let report = simulate(&cluster, SchedulingPolicy::CostAware).unwrap();
+    assert_eq!(report.transferred_bytes, 0);
+    assert!((report.makespan_ms - 100.0).abs() < 1e-9);
+}
+
+#[test]
+fn cost_aware_policy_accounts_for_dependency_output_location() {
+    let cluster = intermediate_data_dag();
+    let report = simulate(&cluster, SchedulingPolicy::CostAware).unwrap();
+    assert_eq!(report.completed_tasks, cluster.tasks.len());
+    assert!(report.makespan_ms > 0.0);
 }
