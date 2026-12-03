@@ -13,7 +13,7 @@ Define the proposed logical architecture. This is a design baseline, not a compl
 - Separate the browser dashboard from the compute plane.
 
 ## Non-goals
-GHOSTNET does not promise automatic parallelization of every program, linear speedup with node count, replacement of operating systems, or computation from browser tabs alone. It will not run arbitrary untrusted code without isolation.
+Crusade-net does not promise automatic parallelization of every program, linear speedup with node count, replacement of operating systems, or computation from browser tabs alone. It will not run arbitrary untrusted code without isolation.
 
 ## Logical planes
 **Control plane:** authentication, experiment configuration, resource registration, policy, scheduling and observability.  

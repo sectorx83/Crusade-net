@@ -21,7 +21,7 @@ This is an initial reading map, not a completed literature review or freedom-to-
 - Dask documentation and research publications.
 - OpenTelemetry specifications.
 
-These are comparison points, not evidence that GHOSTNET is novel or superior.
+These are comparison points, not evidence that Crusade-net is novel or superior.
 
 ## Search log template
 For each paper, patent or implementation, record citation/stable URL, publication date and patent jurisdiction, problem, architecture, relevant results, overlap, evidenced differences and open questions.

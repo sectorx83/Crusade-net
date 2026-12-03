@@ -1,0 +1,14 @@
+[package]
+name = "crusade-net-simulator"
+version = "0.1.0"
+edition = "2021"
+description = "Deterministic discrete-event simulator for heterogeneous Crusade-net clusters"
+license = "LicenseRef-CRL-1.0"
+
+[lib]
+name = "crusade_net_simulator"
+path = "src/lib.rs"
+
+[[bin]]
+name = "crusade-sim"
+path = "src/main.rs"

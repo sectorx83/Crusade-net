@@ -14,7 +14,7 @@ Can a workload-aware heterogeneous execution architecture improve end-to-end per
 What metadata enables safe decomposition? How should the cost model represent computation, transfer, queueing and uncertainty? When is GPU offload beneficial after transfer and launch costs? How can scheduling adapt without oscillation? Which tasks can be retried safely? What consistency model is sufficient? How can benchmarks remain reproducible? Which workloads do not benefit?
 
 ## Method
-Define workload and correctness contract; select baseline; measure single-machine CPU and GPU where relevant; add a conventional distributed baseline; add one GHOSTNET feature at a time; repeat controlled trials; publish configuration, raw data and analysis; record negative results.
+Define workload and correctness contract; select baseline; measure single-machine CPU and GPU where relevant; add a conventional distributed baseline; add one Crusade-net feature at a time; repeat controlled trials; publish configuration, raw data and analysis; record negative results.
 
 ## Success criteria
 Success is workload-specific. A feature must show meaningful improvement in a declared metric without unacceptable correctness, reliability, security or operational regressions.

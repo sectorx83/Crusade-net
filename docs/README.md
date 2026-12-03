@@ -19,7 +19,10 @@
 - [Terminology](research/definitions.md)
 - [Benchmark programme](benchmarks/README.md)
 
+## Implementation
+- [Simulator](../simulator/README.md)
+- [Rust components](../crates/README.md)
+
 ## Project governance
-- [Patent-style technical disclosure](../PATENT.md)
 - [Contribution guide](../CONTRIBUTING.md)
-- [Apache License 2.0](../LICENSE)
+- [Community Research License](../LICENSE)

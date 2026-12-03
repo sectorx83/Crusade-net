@@ -1,7 +1,7 @@
-# Contributing to Crusade-net / GHOSTNET
+# Contributing to Crusade-net
 
 ## Current phase
-GHOSTNET is in the architecture and research-definition phase. Design reviews, literature references, simulator work, benchmark methodology and careful issue reports are useful.
+Crusade-net is in Phase One: formal model and simulator implementation. Architecture reviews, literature references, simulator work, benchmark methodology and careful issue reports are useful.
 
 ## Expectations
 - Explain the problem and intended outcome.
@@ -25,4 +25,4 @@ GHOSTNET is in the architecture and research-definition phase. Design reviews, l
 Do not publish exploitable details or secrets in public issues. Use a private security reporting channel if one is configured for this repository.
 
 ## Licensing
-By submitting a contribution, you agree that it is offered under the repository's Apache License 2.0 unless a separate written agreement states otherwise. Review the licence before contributing.
+Contributions are governed by the Crusade-net Community Research License (CRL-1.0) and any applicable written contributor agreement. Review the repository licence before contributing.

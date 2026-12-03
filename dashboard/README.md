@@ -1,4 +1,4 @@
-# GHOSTNET web control plane
+# Crusade-net web control plane
 
 Desktop-first browser application and the only planned user-facing application. It controls and observes backend execution; it does not provide distributed compute from the browser.
 
@@ -10,4 +10,4 @@ Desktop-first browser application and the only planned user-facing application. 
 - `lib/` — API client, types and utilities.
 - `public/` — static assets.
 
-No framework or implementation has been committed yet.
+Dashboard implementation follows the simulator and runtime contracts; no dashboard application is implemented yet.
