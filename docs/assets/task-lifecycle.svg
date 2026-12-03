@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="340" viewBox="0 0 1200 340" role="img" aria-labelledby="t d">
+<title id="t">Crusade-net task execution flow</title><desc id="d">A workload moves through validation, graph planning, scheduling, execution and result validation.</desc>
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0a111a"/><stop offset="1" stop-color="#142538"/></linearGradient><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="#4fc9b8"/></marker></defs>
+<rect width="1200" height="340" rx="20" fill="url(#bg)"/>
+<g font-family="Inter,Segoe UI,Arial,sans-serif"><text x="48" y="55" font-size="14" letter-spacing="3" fill="#4fc9b8" font-weight="700">TASK LIFECYCLE</text><text x="48" y="91" font-size="28" fill="#e7eef6" font-weight="700">From submitted graph to validated output</text></g>
+<g stroke="#4fc9b8" stroke-width="2.5" fill="none" marker-end="url(#arr)"><path d="M225 190H265"/><path d="M445 190H485"/><path d="M665 190H705"/><path d="M885 190H925"/></g>
+<g font-family="Inter,Segoe UI,Arial,sans-serif">
+ <g><rect x="48" y="145" width="177" height="90" rx="13" fill="#183247" stroke="#4c8298"/><text x="136" y="179" text-anchor="middle" fill="#79d9cb" font-size="12" letter-spacing="1">01</text><text x="136" y="207" text-anchor="middle" fill="#e8f0f8" font-size="18" font-weight="650">Validate</text></g>
+ <g><rect x="268" y="145" width="177" height="90" rx="13" fill="#183247" stroke="#4c8298"/><text x="356" y="179" text-anchor="middle" fill="#79d9cb" font-size="12" letter-spacing="1">02</text><text x="356" y="207" text-anchor="middle" fill="#e8f0f8" font-size="18" font-weight="650">Plan graph</text></g>
+ <g><rect x="488" y="145" width="177" height="90" rx="13" fill="#183b36" stroke="#3aa997"/><text x="576" y="179" text-anchor="middle" fill="#79d9cb" font-size="12" letter-spacing="1">03</text><text x="576" y="207" text-anchor="middle" fill="#e8f0f8" font-size="18" font-weight="650">Schedule</text></g>
+ <g><rect x="708" y="145" width="177" height="90" rx="13" fill="#183b36" stroke="#3aa997"/><text x="796" y="179" text-anchor="middle" fill="#79d9cb" font-size="12" letter-spacing="1">04</text><text x="796" y="207" text-anchor="middle" fill="#e8f0f8" font-size="18" font-weight="650">Execute</text></g>
+ <g><rect x="928" y="145" width="224" height="90" rx="13" fill="#253248" stroke="#667f9e"/><text x="1040" y="179" text-anchor="middle" fill="#79d9cb" font-size="12" letter-spacing="1">05</text><text x="1040" y="207" text-anchor="middle" fill="#e8f0f8" font-size="18" font-weight="650">Validate results</text></g>
+</g>
+<text x="48" y="292" fill="#91a6b9" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13">Conceptual lifecycle. The current simulator implements dependency readiness and placement; production services remain future work.</text>
+</svg>

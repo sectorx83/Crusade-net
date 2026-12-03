@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680" role="img" aria-labelledby="t d">
+<title id="t">Crusade-net logical architecture</title><desc id="d">Architecture diagram separating browser control plane, coordinator and scheduler, execution workers, and data and telemetry services.</desc>
+<defs><linearGradient id="panel" x2="1" y2="1"><stop stop-color="#0b1420"/><stop offset="1" stop-color="#132437"/></linearGradient><marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="#55cbbb"/></marker></defs>
+<rect width="1200" height="680" rx="22" fill="#080d14"/>
+<g font-family="Inter,Segoe UI,Arial,sans-serif" fill="#e5edf5">
+ <text x="48" y="58" font-size="15" fill="#55cbbb" letter-spacing="4" font-weight="700">LOGICAL SYSTEM MAP</text>
+ <text x="48" y="100" font-size="32" font-weight="700">Control, execution and data are separate planes</text>
+</g>
+<g fill="url(#panel)" stroke="#315064" stroke-width="1.5">
+ <rect x="48" y="142" width="1104" height="105" rx="16"/>
+ <rect x="48" y="282" width="1104" height="130" rx="16"/>
+ <rect x="48" y="448" width="700" height="184" rx="16"/>
+ <rect x="780" y="448" width="372" height="184" rx="16"/>
+</g>
+<g font-family="Inter,Segoe UI,Arial,sans-serif">
+ <g fill="#55cbbb" font-size="13" font-weight="700" letter-spacing="2"><text x="74" y="172">CONTROL PLANE · WEB APPLICATION</text><text x="74" y="312">COORDINATION PLANE · BACKEND SERVICES</text><text x="74" y="478">EXECUTION PLANE · HOST MACHINES</text><text x="806" y="478">DATA + OBSERVABILITY</text></g>
+ <g fill="#e5edf5" font-size="17" font-weight="650">
+  <rect x="76" y="188" width="300" height="42" rx="8" fill="#183247" stroke="#397e8a"/><text x="94" y="215">Desktop-first browser dashboard</text>
+  <rect x="425" y="188" width="300" height="42" rx="8" fill="#183247" stroke="#397e8a"/><text x="443" y="215">Authenticated control API</text>
+  <rect x="774" y="188" width="340" height="42" rx="8" fill="#183247" stroke="#397e8a"/><text x="792" y="215">Experiments · topology · telemetry</text>
+  <rect x="76" y="329" width="300" height="55" rx="8" fill="#1b3045" stroke="#477c9d"/><text x="94" y="362">Coordinator + task state</text>
+  <rect x="425" y="329" width="300" height="55" rx="8" fill="#1b3045" stroke="#477c9d"/><text x="443" y="362">Graph planner + scheduler</text>
+  <rect x="774" y="329" width="340" height="55" rx="8" fill="#1b3045" stroke="#477c9d"/><text x="792" y="362">Resource registry + policy</text>
+  <rect x="76" y="506" width="290" height="88" rx="9" fill="#183b36" stroke="#39a997"/><text x="96" y="540">CPU worker pool</text><text x="96" y="565" fill="#a9c9c3" font-size="13" font-weight="400">Native CPU execution</text>
+  <rect x="396" y="506" width="310" height="88" rx="9" fill="#183b36" stroke="#39a997"/><text x="416" y="540">GPU worker pool</text><text x="416" y="565" fill="#a9c9c3" font-size="13" font-weight="400">Accelerator-specific backends</text>
+  <rect x="808" y="506" width="316" height="48" rx="8" fill="#253248" stroke="#667f9e"/><text x="828" y="536">Data / object movement</text>
+  <rect x="808" y="568" width="316" height="48" rx="8" fill="#253248" stroke="#667f9e"/><text x="828" y="598">Metrics · traces · logs</text>
+ </g>
+</g>
+<g fill="none" stroke="#55cbbb" stroke-width="2.2" marker-end="url(#a)">
+ <path d="M376 209H425"/><path d="M725 209H774"/><path d="M578 247V329"/><path d="M376 356H425"/><path d="M725 356H774"/><path d="M575 412V458H221V506"/><path d="M575 458H551V506"/><path d="M748 540H808"/>
+</g>
+<g font-family="Inter,Segoe UI,Arial,sans-serif" fill="#91a6b9" font-size="12"><text x="48" y="657">Conceptual target architecture · only the simulator is currently implemented.</text></g>
+</svg>

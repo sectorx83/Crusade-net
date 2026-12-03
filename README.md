@@ -1,87 +1,175 @@
+<div align="center">
+
+<img src="docs/assets/crusade-net-hero.svg" alt="Crusade-net heterogeneous compute architecture illustration" width="100%"/>
+
 # CRUSADE-NET
 
-**Status:** Phase One — formal model and simulator implementation  
-**Repository:** `sectorx83/Crusade-net`
+### A research project in workload-aware heterogeneous computing.
 
-Crusade-net is a research and engineering project investigating whether heterogeneous computing resources—CPUs, GPUs, memory systems and network-connected machines—can be coordinated by an adaptive execution architecture to accelerate suitable computational workloads.
+[![Rust](https://img.shields.io/badge/core-Rust-000000?style=flat-square&logo=rust)](https://www.rust-lang.org/)
+[![Phase](https://img.shields.io/badge/phase-01%20%7C%20simulator-0f766e?style=flat-square)](docs/STATUS.md)
+[![CI](https://img.shields.io/github/actions/workflow/status/sectorx83/Crusade-net/rust.yml?branch=main&style=flat-square&label=CI)](https://github.com/sectorx83/Crusade-net/actions)
+[![License](https://img.shields.io/badge/license-CRL--1.0-475569?style=flat-square)](LICENSE)
 
-The goal is not merely to distribute jobs across machines. The work focuses on workload representation, dependency-aware decomposition, hardware-aware placement, data locality, communication cost, runtime adaptation, recovery and result validation.
+**[Architecture](docs/architecture/overview.md) · [Research agenda](docs/research/agenda.md) · [Roadmap](docs/roadmap/README.md) · [Benchmark report](benchmarks/results/phase-one-reference-scenario.md)**
 
-> **Current status:** The repository now contains the first Rust discrete-event simulator implementation and tests. It is an experimental model, not a working supercomputer. No real hardware speedup or architectural novelty has been demonstrated.
+</div>
 
-## Research objective
+---
 
-Build a computational fabric that can:
-1. represent workloads as explicit computational graphs;
-2. identify operations that may safely execute concurrently;
-3. map operations to compatible CPU/GPU execution resources;
-4. account for data movement, memory limits and network latency;
-5. adapt execution when resource conditions change;
-6. recover interrupted work where the workload supports recovery; and
-7. validate, combine and report results reproducibly.
+## The idea
 
-Potential application areas include scientific simulation, rendering, engineering and data processing. Some workloads will not benefit from distribution.
+Modern workloads increasingly span CPUs, GPUs, memory hierarchies and network-connected machines. Crusade-net investigates whether these resources can be coordinated through a runtime that understands **the work itself**—not just the machines waiting to execute it.
 
-## Core research hypothesis
+The research focus is the interaction between:
 
-A runtime that jointly considers dependency structure, hardware suitability, data locality, communication cost and changing resource availability may outperform simpler scheduling strategies on selected workload classes.
+- **Task structure** — dependencies, parallel regions and critical paths.
+- **Hardware capability** — CPU/GPU suitability and available execution slots.
+- **Data locality** — where inputs live and what it costs to move them.
+- **Network conditions** — bandwidth, latency and communication overhead.
+- **Runtime state** — queue pressure, resource availability and failures.
+- **Correctness** — deterministic contracts, validation and safe recovery.
 
-This is a hypothesis, not a performance claim. Amdahl's law, synchronization, communication, memory bandwidth, data transfer and task granularity impose real limits.
+The objective is not to distribute every job indiscriminately. A capable runtime must also recognize when keeping work local is faster.
 
-## Architecture
+> **Research status — Phase One.** Crusade-net currently has a Rust discrete-event simulator, baseline scheduling policies and automated tests. It is not yet a production distributed-computing runtime. No real-hardware speedup or architectural novelty has been demonstrated.
 
-- **Workload model:** typed task/dependency graph.
-- **Planner:** analyzes dependencies, costs and parallel opportunities.
-- **Heterogeneous runtime:** dispatches work to CPU and GPU backends.
-- **Adaptive scheduler:** selects placements using resource and network state.
-- **Data/memory fabric:** manages data movement, caching, ownership and consistency.
-- **Coordinator:** tracks execution state and task dependencies.
-- **Recovery and validation:** retries eligible work and validates outputs.
-- **Observability:** exposes traces, metrics and reproducible benchmarks.
-- **Web control plane:** desktop-first browser dashboard for experiments and monitoring.
+## Architecture at a glance
 
-The dashboard is only the control and monitoring interface. Actual computation requires backend machines or managed server-side workers; a website alone cannot create remote compute capacity.
+<img src="docs/assets/crusade-net-architecture.svg" alt="Crusade-net architecture showing browser control plane, backend coordination, CPU and GPU workers, data movement and observability" width="100%"/>
 
-## Phase One: formal model and simulator
+The design separates three operational concerns:
 
-The first implementation is a Rust discrete-event simulator. It currently models:
-- task dependencies and readiness;
-- heterogeneous CPU/GPU slots and normalized execution rates;
-- input-data location and direct-link transfer costs;
-- FIFO, round-robin, capability-aware and locality-aware policies;
-- makespan, baseline speedup, efficiency, utilization and transfer metrics.
+| Plane | Responsibility |
+|---|---|
+| **Control** | Browser dashboard, authentication, experiment configuration and monitoring |
+| **Coordination** | Task state, graph planning, resource discovery and scheduling |
+| **Execution + data** | Backend CPU/GPU workers, input movement, output collection and telemetry |
 
-Run it with:
+The web dashboard is a **control and monitoring interface**, not a compute engine. Actual execution requires backend hosts or managed worker infrastructure. Browser tabs do not magically contribute remote CPU/GPU capacity.
+
+## How a workload should move through the system
+
+<img src="docs/assets/task-lifecycle.svg" alt="Task lifecycle: validate, plan graph, schedule, execute and validate results" width="100%"/>
+
+1. **Validate** the workload contract, resource requirements and dependencies.
+2. **Plan** the task graph and identify legal concurrency.
+3. **Schedule** ready tasks against hardware and data-location costs.
+4. **Execute** through the appropriate CPU or accelerator backend.
+5. **Validate** outputs before marking dependent work complete.
+
+This is the intended production lifecycle. The current simulator implements only an initial subset of it.
+
+## What exists today
+
+### Phase One — simulator
+
+The Rust simulator models a synthetic cluster containing heterogeneous nodes, CPU/GPU execution slots, task dependencies and direct network links.
+
+| Implemented capability | Current scope |
+|---|---|
+| Workload representation | Tasks, dependencies and resource requirements |
+| Resource model | CPU/GPU slots and normalized speed factors |
+| Network model | Direct-link latency, bandwidth and input transfer |
+| Scheduling baselines | FIFO, round-robin, capability-aware and locality-aware |
+| Metrics | Makespan, model-relative speedup, efficiency, utilization and transferred bytes |
+| Validation | Six automated tests and GitHub Actions CI |
+
+**Run locally**
 
 ```bash
 cargo run -p crusade-net-simulator
-cargo test -p crusade-net-simulator
+cargo test --workspace
 ```
 
-The simulator's assumptions and limitations are documented in [simulator/README.md](simulator/README.md). Simulated speedups are not hardware benchmark results.
+See the [simulator guide](simulator/README.md) for model assumptions and limitations.
+
+### Initial synthetic result
+
+The first six-task reference scenario produced the following simulated makespans:
+
+| Policy | Makespan | Model-relative speedup |
+|---|---:|---:|
+| FIFO | 462.8 ms | 2.36× |
+| Round-robin | 462.8 ms | 2.36× |
+| Capability-aware | 241.7 ms | 4.51× |
+| Locality-aware | 241.7 ms | 4.51× |
+
+These are **simulator outputs, not measurements from physical hardware**. The baseline is the sum of normalized task reference durations. The result is specific to one small synthetic scenario; it does not prove general superiority of either policy. In particular, FIFO and round-robin tie here, as do capability-aware and locality-aware.
+
+[Read the complete reference report →](benchmarks/results/phase-one-reference-scenario.md)
+
+## Research direction
+
+The central hypothesis is that a runtime jointly modeling dependency structure, hardware suitability, data locality, communication cost and changing resource availability may improve end-to-end performance on selected workload classes.
+
+That hypothesis must survive comparison with strong baselines and careful experiments. Amdahl's law, task granularity, synchronization, memory bandwidth, serialization and network transfer can erase theoretical gains.
+
+Key questions include:
+
+- When is GPU offload beneficial after transfer and launch overhead?
+- How should the scheduler estimate compute, queueing and communication cost?
+- When does locality outweigh raw processor throughput?
+- How can scheduling adapt without oscillation?
+- Which tasks are safe to retry, checkpoint or recompute?
+- Which workloads should remain on one machine?
+
+See the [research agenda](docs/research/agenda.md) and [related-work map](docs/research/related-work.md).
+
+## Roadmap
+
+| Stage | Focus | Status |
+|---|---|---|
+| 00 | Research framing and repository foundations | Complete |
+| 01 | Formal model, simulator and scheduling baselines | In progress |
+| 02 | Workload graph compiler and cost model | Planned |
+| 03 | Coordinator and real CPU workers | Planned |
+| 04 | Data plane, transport and recovery | Planned |
+| 05 | GPU backend and heterogeneous execution | Planned |
+| 06 | Browser dashboard, observability and deployment | Planned |
+| 07 | Controlled multi-node evaluation | Planned |
+
+The full roadmap is in [docs/roadmap](docs/roadmap/README.md).
 
 ## Repository map
 
-- `crates/` — planned Rust runtime components.
-- `simulator/` — executable simulation and tests.
-- `dashboard/` — browser-based control plane.
-- `protocols/` — versioned task/resource contracts.
-- `benchmarks/` — workloads, baselines and result methodology.
-- `docs/` — architecture, research and roadmap.
+```text
+Crusade-net/
+├── crates/       # Rust runtime components (planned)
+├── simulator/    # Implemented discrete-event simulator
+├── dashboard/    # Desktop-first browser control plane (planned)
+├── protocols/    # Versioned task and resource contracts (planned)
+├── benchmarks/   # Workloads, baselines and results
+├── deploy/       # Deployment definitions (planned)
+├── configs/      # Experiment and runtime configuration
+├── scripts/      # Development and benchmark utilities
+├── tests/        # Cross-component tests
+└── docs/         # Architecture, research and roadmap
+```
 
-## Development principles
+## Engineering principles
 
-1. Measure before optimizing.
-2. Preserve correctness before pursuing speed.
-3. Compare against strong, relevant baselines.
-4. Treat untrusted workloads and nodes as security boundaries.
-5. Record assumptions, failed experiments and negative results.
-6. Make no performance claim without reproducible evidence.
+1. **Correctness before speed.** A fast incorrect result is a failed computation.
+2. **Measure end-to-end.** Include scheduling, serialization, transfer and synchronization costs.
+3. **Use real baselines.** Compare against optimized local execution and relevant established systems.
+4. **Expose assumptions.** Hardware, network, workload and configuration must be recorded.
+5. **Publish negative results.** If distribution makes a workload slower, report it.
+6. **Secure the execution boundary.** Workers and submitted workloads require authentication, isolation and least privilege.
 
-## Licensing
+## Contributing and licensing
 
-Crusade-net is distributed under the **Crusade-net Community Research License (CRL-1.0)** in [LICENSE](LICENSE). This is a custom, restrictive source-available licence, not an OSI-approved open-source licence. It permits private, non-commercial research and experimentation under stated conditions. Commercial use, redistribution and publication of modified versions require prior written permission. Review the complete licence before using the project.
+Read [CONTRIBUTING.md](CONTRIBUTING.md) before proposing changes.
 
-The licence is a project-use policy, not a patent filing or a statement that the architecture is patented or patentable. Third-party files may carry separate terms.
+Crusade-net uses the **Crusade-net Community Research License (CRL-1.0)**. It is a custom, restrictive source-available licence—not an OSI-approved open-source licence. Private non-commercial research and experimentation are permitted under its conditions; commercial use, redistribution and publication of modified versions require prior written permission. Read [LICENSE](LICENSE) in full.
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) before proposing changes.
+The licence is not a patent filing or a claim that the architecture is patented or patentable.
+
+---
+
+<div align="center">
+
+**Crusade-net · Research first. Measure everything.**
+
+<sub>Current implementation: simulator and tests. Production distributed execution remains future work.</sub>
+
+</div>
