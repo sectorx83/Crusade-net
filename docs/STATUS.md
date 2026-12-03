@@ -28,12 +28,12 @@
 - No failures, checkpointing, live membership, real worker runtime or GPU backend.
 
 ## Phase 1 exit criteria
-1. Compile and pass deterministic simulator tests. **Passed for the parameter-sweep revision; cost-estimate alignment revision is awaiting CI.**
+1. Compile and pass deterministic simulator tests. **Passed in GitHub Actions after cost-estimate alignment.**
 2. Validate dependency-cycle and invalid-topology handling. **Covered by tests.**
 3. Validate independent CPU/GPU slot accounting. **Covered by tests.**
 4. Exercise multiple workload families and machine-readable output. **Implemented.**
 5. Model dependency outputs and shared-link contention. **First-order reservation model implemented.**
-6. Compare policies over repeatable parameter sweeps. **Implemented; the parameter-sweep revision passed CI.**
+6. Compare policies over repeatable parameter sweeps. **Implemented; CI runs the sweep CLI and verifies all 2,160 observations plus its header.**
 7. Calibrate simulation assumptions against measured hardware. **Not started.**
 
 No current result is a physical hardware benchmark. Synthetic model outputs are not evidence of real-world speedup.
