@@ -16,6 +16,8 @@ jobs:
         uses: dtolnay/rust-toolchain@stable
       - name: Run simulator tests
         run: cargo test --workspace
+      - name: Compile and smoke-test host benchmark CLI
+        run: cargo run -p crusade-net-simulator --bin host-bench -- --help
       - name: Run multi-workload CSV experiment
         run: cargo run -p crusade-net-simulator -- --format=csv
 
