@@ -1,8 +1,24 @@
 use crusade_net_simulator::scenarios::workload_suite;
+use crusade_net_simulator::sweep::run_parameter_sweep;
 use crusade_net_simulator::{simulate, SchedulingPolicy};
 
 fn main() {
-    let csv = std::env::args().skip(1).any(|arg| arg == "--format=csv" || arg == "--csv");
+    let args: Vec<String> = std::env::args().skip(1).collect();
+    if args.iter().any(|arg| arg == "--sweep") {
+        match run_parameter_sweep() {
+            Ok(records) => {
+                println!("{}", crusade_net_simulator::sweep::SweepRecord::csv_header());
+                for record in records { println!("{}", record.to_csv()); }
+            }
+            Err(error) => {
+                eprintln!("parameter sweep failed: {error}");
+                std::process::exit(1);
+            }
+        }
+        return;
+    }
+
+    let csv = args.iter().any(|arg| arg == "--format=csv" || arg == "--csv");
     let policies = [
         SchedulingPolicy::Fifo,
         SchedulingPolicy::RoundRobin,

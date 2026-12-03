@@ -4,6 +4,7 @@ pub mod metrics;
 pub mod model;
 pub mod scenarios;
 pub mod scheduler;
+pub mod sweep;
 
 pub use engine::{simulate, SimulationError};
 pub use metrics::SimulationReport;

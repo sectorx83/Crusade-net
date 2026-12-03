@@ -2,7 +2,7 @@
 
 **Phase:** 1 — formal model and simulator  
 **Release:** No software release  
-**Implementation status:** Deterministic simulator with multi-family workloads, CSV output, dependency-output transfers and shared directed-link reservations. Cost-aware placement policy added; CI validation is pending for this revision.
+**Implementation status:** Deterministic simulator with nine workload families, five scheduling policies, dependency-output transfers, shared directed-link reservations and a reproducible parameter-sweep runner.
 
 ## Implemented
 - Rust workspace and task/node/resource/link models.
@@ -12,8 +12,10 @@
 - Nine deterministic workload scenarios.
 - External input transfer and task-produced intermediate data transfer.
 - Same-direction link reservation and queue-wait accounting.
-- JSON-lines-style output and CSV benchmark mode.
-- Regression tests across workload families and policies.
+- Standard scenario CSV mode.
+- Parameter sweep across bandwidth, latency, CPU/GPU speed and task-graph replication: 48 configurations per scenario, 2,160 policy observations.
+- Stable sweep CSV schema with workload parameters and execution metrics.
+- Regression tests for dependency-preserving graph replication and deterministic sweep output.
 
 ## Current limitations
 - Same-direction links are serialized in dispatch order; this is not a packet-level or fair-share bandwidth model.
@@ -22,15 +24,16 @@
 - Intermediate outputs are modeled as copies, without caching, replication, eviction or memory accounting.
 - Link reservations are not dynamically rescheduled after admission.
 - Node speeds are normalized parameters, not measured hardware values.
+- Parameter sweep varies the current synthetic model; it does not calibrate it against hardware.
 - No failures, checkpointing, live membership, real worker runtime or GPU backend.
 
 ## Phase 1 exit criteria
-1. Compile and pass deterministic simulator tests. **Previously passed; expanded model awaiting CI validation.**
+1. Compile and pass deterministic simulator tests. **Previously passed; current sweep revision requires CI validation.**
 2. Validate dependency-cycle and invalid-topology handling. **Covered by tests.**
 3. Validate independent CPU/GPU slot accounting. **Covered by tests.**
 4. Exercise multiple workload families and machine-readable output. **Implemented.**
 5. Model dependency outputs and shared-link contention. **First-order reservation model implemented.**
-6. Compare policies over repeatable parameter sweeps. **Not yet implemented.**
+6. Compare policies over repeatable parameter sweeps. **Implemented; CI validation pending.**
 7. Calibrate simulation assumptions against measured hardware. **Not started.**
 
 No current result is a physical hardware benchmark. Synthetic model outputs are not evidence of real-world speedup.

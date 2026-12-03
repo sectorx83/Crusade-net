@@ -8,7 +8,24 @@ Deterministic discrete-event simulation of heterogeneous CPU/GPU clusters, task 
 cargo test --workspace
 cargo run -p crusade-net-simulator
 cargo run -p crusade-net-simulator -- --format=csv
+cargo run -p crusade-net-simulator -- --sweep > sweep.csv
 ```
+
+## Parameter sweep
+
+The `--sweep` mode runs a deterministic Cartesian experiment across all nine workload families and all five scheduling policies. The current matrix contains 48 cluster/workload configurations per scenario and 2,160 policy observations in total.
+
+| Parameter | Values | Transformation |
+|---|---|---|
+| Link bandwidth | 0.5×, 1×, 2× | Multiplies every directed link's byte/ms capacity |
+| Link latency | 0.5×, 1× | Multiplies every directed link's latency |
+| CPU speed | 0.75×, 1.25× | Multiplies enabled and disabled CPU speed parameters |
+| GPU speed | 0.75×, 1.25× | Multiplies enabled and disabled GPU speed parameters |
+| Workload replicas | 1×, 2× | Duplicates the task DAG with isolated dependency IDs |
+
+Every output row records the scenario, all five parameter values, policy, makespan, sequential baseline, speedup, efficiency, aggregate utilization, transferred bytes, transfer service time, network queue wait, completed task count and scheduling decisions. The CSV header is stable and can be used by external analysis scripts. Redirect standard output to a file to retain the full matrix.
+
+The replica axis increases task count while preserving each copy's internal dependency graph; it does not add cross-replica dependencies. Cluster topology and resource slot counts remain unchanged. All five policies are run against the exact same transformed cluster for each parameter point.
 
 ## Workload suite
 
@@ -24,8 +41,6 @@ cargo run -p crusade-net-simulator -- --format=csv
 | `network-constrained` | Large inputs over a low-bandwidth link |
 | `reference-pipeline` | Original six-task comparison retained for continuity |
 
-Each scenario runs under FIFO, round-robin, capability-aware, locality-aware and cost-aware policies.
-
 ## Network and data semantics
 
 - A task's external input is transferred from its declared input node to its selected execution node.
@@ -34,10 +49,10 @@ Each scenario runs under FIFO, round-robin, capability-aware, locality-aware and
 - Transfers on the same directed link are serialized in deterministic dispatch order. A later transfer waits until the link reservation is free; this is the model's shared-bandwidth contention approximation.
 - Transfers on different directed links may overlap. A task's data-ready time is the latest completion among its required link transfers.
 - `transfer_time_ms` sums link service times (latency plus serialization); `network_queue_wait_ms` sums waits for previously reserved links.
-- CPU/GPU utilization now counts compute occupancy, not network waiting while a task's execution slot is reserved.
+- CPU/GPU utilization counts compute occupancy, not network waiting while a task's execution slot is reserved.
 
 ## Assumptions and limitations
 
-This is a simplified reservation model, not packet-level network simulation. It does not yet model multi-hop routing, dynamic fair-share bandwidth, full-duplex/shared physical-medium coupling, packet loss, retransmission, network topology changes, caching, data replication, memory pressure, or intermediate-output eviction. Link reservations are created in scheduler dispatch order, not by a separate network scheduler.
+This is a simplified reservation model, not packet-level network simulation. It does not yet model multi-hop routing, dynamic fair-share bandwidth, full-duplex/shared physical-medium coupling, packet loss, retransmission, network topology changes, caching, data replication, eviction, memory pressure, failures, checkpointing or live membership. Link reservations are created in scheduler dispatch order, not by a separate network scheduler.
 
-Node speed factors are normalized model parameters, not hardware measurements. Speedup compares makespan with the sum of reference task durations; it is synthetic and must not be presented as measured hardware performance. Calibrate with measured systems and credible baselines before drawing architectural conclusions.
+Node speed factors are normalized model parameters, not hardware measurements. Speedup compares makespan with the sum of reference task durations; it is synthetic and must not be presented as measured hardware performance. The sweep explores sensitivity inside this model; it does not establish real-world speedup or validate the model against physical machines. Calibrate with measured systems and credible baselines before drawing architectural conclusions.
