@@ -17,22 +17,6 @@ impl SchedulingPolicy {
     }
 }
 
-fn transfer_finish(
-    cluster: &Cluster,
-    source: &str,
-    target: &str,
-    bytes: u64,
-    now: f64,
-    link_available_at: &[f64],
-) -> f64 {
-    if bytes == 0 || source == target { return now; }
-    let Some((idx, link)) = cluster.links.iter().enumerate().find(|(_, link)| link.from == source && link.to == target) else {
-        return f64::INFINITY;
-    };
-    let start = now.max(link_available_at.get(idx).copied().unwrap_or(now));
-    start + link.latency_ms + bytes as f64 / link.bandwidth_bytes_per_ms
-}
-
 fn estimated_placement_cost(
     cluster: &Cluster,
     task: &Task,
@@ -43,16 +27,43 @@ fn estimated_placement_cost(
     link_available_at: &[f64],
 ) -> f64 {
     let node = &cluster.nodes[node_idx];
-    let mut ready_at = now;
+    // The simulator combines all bytes for a task on a directed link into one
+    // reservation. Mirror that rule here so the cost model does not treat
+    // simultaneous inputs as independent transfers that overlap for free.
+    let mut bytes_by_link: HashMap<usize, u64> = HashMap::new();
+    let mut add_transfer = |source: &str, bytes: u64| -> bool {
+        if bytes == 0 || source == node.id { return true; }
+        let Some(link_idx) = cluster.links.iter().position(|link| link.from == source && link.to == node.id) else {
+            return false;
+        };
+        *bytes_by_link.entry(link_idx).or_insert(0) += bytes;
+        true
+    };
+
     if let Some(source) = task.input_node.as_deref() {
-        ready_at = ready_at.max(transfer_finish(cluster, source, &node.id, task.input_bytes, now, link_available_at));
+        if !add_transfer(source, task.input_bytes) { return f64::INFINITY; }
     }
     for dependency in &task.dependencies {
-        let Some(producer) = cluster.tasks.iter().find(|t| t.id == *dependency) else { return f64::INFINITY; };
+        let Some(producer) = cluster.tasks.iter().find(|candidate| candidate.id == *dependency) else {
+            return f64::INFINITY;
+        };
         if producer.output_bytes == 0 { continue; }
-        let Some(source_idx) = completed_locations.get(dependency).copied() else { return f64::INFINITY; };
-        let source = &cluster.nodes[source_idx].id;
-        ready_at = ready_at.max(transfer_finish(cluster, source, &node.id, producer.output_bytes, now, link_available_at));
+        let Some(source_idx) = completed_locations.get(dependency).copied() else {
+            return f64::INFINITY;
+        };
+        if !add_transfer(&cluster.nodes[source_idx].id, producer.output_bytes) {
+            return f64::INFINITY;
+        }
+    }
+
+    let mut ready_at = now;
+    for (link_idx, bytes) in bytes_by_link {
+        let link = &cluster.links[link_idx];
+        let available_at = link_available_at.get(link_idx).copied().unwrap_or(now);
+        let transfer_start = now.max(available_at);
+        let transfer_finish = transfer_start + link.latency_ms
+            + bytes as f64 / link.bandwidth_bytes_per_ms;
+        ready_at = ready_at.max(transfer_finish);
     }
     ready_at + task.duration_ms / node.speed_for(slot)
 }
@@ -108,4 +119,33 @@ pub(crate) fn choose_node(
 
 pub fn task_is_ready(task: &Task, completed: &[usize]) -> bool {
     task.dependencies.iter().all(|dep| completed.contains(dep))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::model::{Link, Node};
+
+    #[test]
+    fn cost_estimate_aggregates_inputs_on_the_same_directed_link() {
+        let cluster = Cluster {
+            nodes: vec![
+                Node { id: "source".into(), cpu_slots: 1, gpu_slots: 0, cpu_speed: 1.0, gpu_speed: 1.0, memory_bytes: 0 },
+                Node { id: "target".into(), cpu_slots: 1, gpu_slots: 0, cpu_speed: 1.0, gpu_speed: 1.0, memory_bytes: 0 },
+            ],
+            links: vec![Link { from: "source".into(), to: "target".into(), bandwidth_bytes_per_ms: 100.0, latency_ms: 5.0 }],
+            tasks: vec![
+                Task { id: 1, duration_ms: 1.0, resource: ResourceKind::Cpu, dependencies: vec![], input_bytes: 0, input_node: None, output_bytes: 200 },
+                Task { id: 2, duration_ms: 1.0, resource: ResourceKind::Cpu, dependencies: vec![], input_bytes: 0, input_node: None, output_bytes: 300 },
+                Task { id: 3, duration_ms: 10.0, resource: ResourceKind::Cpu, dependencies: vec![1, 2], input_bytes: 100, input_node: Some("source".into()), output_bytes: 0 },
+            ],
+        };
+        let locations = HashMap::from([(1, 0), (2, 0)]);
+        let estimate = estimated_placement_cost(
+            &cluster, &cluster.tasks[2], 1, ResourceKind::Cpu, &locations, 10.0, &[0.0],
+        );
+
+        // One reservation: 5 ms latency + 600 / 100 bytes per ms, then 10 ms compute.
+        assert!((estimate - 31.0).abs() < 1e-9);
+    }
 }
