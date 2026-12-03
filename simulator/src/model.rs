@@ -11,6 +11,9 @@ pub struct Task {
     pub dependencies: Vec<usize>,
     pub input_bytes: u64,
     pub input_node: Option<String>,
+    /// Output produced on the node where this task executes. Each dependent task
+    /// receives a copy when it executes on a different node.
+    pub output_bytes: u64,
 }
 
 #[derive(Clone, Debug)]
@@ -77,6 +80,7 @@ impl Cluster {
         }
         for link in &self.links {
             if !self.nodes.iter().any(|n| n.id == link.from) || !self.nodes.iter().any(|n| n.id == link.to)
+                || link.from == link.to
                 || !link.bandwidth_bytes_per_ms.is_finite() || link.bandwidth_bytes_per_ms <= 0.0
                 || !link.latency_ms.is_finite() || link.latency_ms < 0.0 {
                 return Err(format!("invalid link {} -> {}", link.from, link.to));

@@ -2,38 +2,35 @@
 
 **Phase:** 1 — formal model and simulator  
 **Release:** No software release  
-**Implementation status:** Deterministic simulator, multi-family workload suite and CSV output are implemented; CI validation is pending for this revision.
+**Implementation status:** Deterministic simulator with multi-family workloads, CSV output, dependency-output transfers and shared directed-link reservations. CI validation is pending for this revision.
 
-## Phase 0 completed
-- Repository identity established as Crusade-net.
-- Initial architecture, research and roadmap documents drafted.
-- Crusade-net Community Research License (CRL-1.0) adopted.
+## Implemented
+- Rust workspace and task/node/resource/link models.
+- Dependency-aware discrete-event execution.
+- Independent CPU/GPU slot accounting.
+- FIFO, round-robin, capability-aware and locality-aware baseline policies.
+- Nine deterministic workload scenarios.
+- External input transfer and task-produced intermediate data transfer.
+- Same-direction link reservation and queue-wait accounting.
+- JSON-lines-style output and CSV benchmark mode.
+- Regression tests across workload families and policies.
 
-## Phase 1 implementation
-- Rust workspace initialized.
-- Task, resource, node and network-link models implemented.
-- Dependency-aware discrete-event execution engine added.
-- CPU/GPU resource-slot accounting added.
-- FIFO, round-robin, capability-aware and locality-aware baseline policies added.
-- Seven deterministic workload scenarios added: CPU-parallel, GPU-batch, dependency-chain, data-locality, mixed DAG, network-constrained and the original reference pipeline.
-- CLI emits JSON records by default and CSV rows with `--format=csv`.
-- Regression tests exercise every workload under every policy.
-- GitHub Actions runs the full workspace test suite and CSV benchmark command.
-
-## Known limitations
-- Direct network links only; no multi-hop routing or shared-link bandwidth contention.
-- Task input transfer is modeled, but dependency output sizes and intermediate-object placement are not.
-- Node speeds are normalized simulation parameters, not measured hardware values.
-- No memory contention, accelerator launch overhead, failures, checkpointing or live membership model.
-- No real worker runtime or GPU backend.
-- Workload scenarios are hand-authored synthetic cases, not traces from production applications.
+## Current limitations
+- Same-direction links are serialized in dispatch order; this is not a packet-level or fair-share bandwidth model.
+- Opposite directions are independent; shared half-duplex media are not represented.
+- Direct links only; no multi-hop routing.
+- Intermediate outputs are modeled as copies, without caching, replication, eviction or memory accounting.
+- Link reservations are not dynamically rescheduled after admission.
+- Node speeds are normalized parameters, not measured hardware values.
+- No failures, checkpointing, live membership, real worker runtime or GPU backend.
 
 ## Phase 1 exit criteria
-1. Compile and pass deterministic simulator tests. **Previously complete; expanded suite awaiting CI validation.**
-2. Validate dependency-cycle and invalid-topology handling. **Initial coverage added.**
-3. Separate CPU and GPU slot accounting in tests. **Complete.**
-4. Add configurable scenarios and machine-readable benchmark output. **Expanded; parameter-file configuration remains future work.**
-5. Compare all policies over repeatable workload families. **Implemented; analysis across broader parameter sweeps remains.**
-6. Document model assumptions and review the architecture. **In progress.**
+1. Compile and pass deterministic simulator tests. **Previously passed; expanded model awaiting CI validation.**
+2. Validate dependency-cycle and invalid-topology handling. **Covered by tests.**
+3. Validate independent CPU/GPU slot accounting. **Covered by tests.**
+4. Exercise multiple workload families and machine-readable output. **Implemented.**
+5. Model dependency outputs and shared-link contention. **First-order reservation model implemented.**
+6. Compare policies over repeatable parameter sweeps. **Not yet implemented.**
+7. Calibrate simulation assumptions against measured hardware. **Not started.**
 
-There are no measured real-hardware performance results. Numerical speedups from the simulator are synthetic estimates only.
+No current result is a physical hardware benchmark. Synthetic model outputs are not evidence of real-world speedup.

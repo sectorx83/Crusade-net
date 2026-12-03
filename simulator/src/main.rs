@@ -11,22 +11,20 @@ fn main() {
     ];
 
     if csv {
-        println!("scenario,policy,makespan_ms,sequential_baseline_ms,speedup,efficiency,aggregate_utilization,transferred_bytes,transfer_time_ms,completed_tasks,scheduling_decisions");
+        println!("scenario,policy,makespan_ms,sequential_baseline_ms,speedup,efficiency,aggregate_utilization,transferred_bytes,transfer_time_ms,network_queue_wait_ms,completed_tasks,scheduling_decisions");
     }
 
     for (scenario_name, cluster) in workload_suite() {
         for policy in policies {
             match simulate(&cluster, policy) {
                 Ok(report) if csv => println!(
-                    "{},{},{:.3},{:.3},{:.4},{:.4},{:.4},{},{:.3},{},{}",
+                    "{},{},{:.3},{:.3},{:.4},{:.4},{:.4},{},{:.3},{:.3},{},{}",
                     scenario_name, report.policy, report.makespan_ms, report.sequential_baseline_ms,
                     report.speedup, report.efficiency, report.aggregate_utilization,
-                    report.transferred_bytes, report.transfer_time_ms, report.completed_tasks,
-                    report.scheduling_decisions
+                    report.transferred_bytes, report.transfer_time_ms, report.network_queue_wait_ms,
+                    report.completed_tasks, report.scheduling_decisions
                 ),
-                Ok(report) => {
-                    println!("{{\"scenario\":\"{}\",\"report\":{}}}", scenario_name, report.to_json());
-                }
+                Ok(report) => println!("{{\"scenario\":\"{}\",\"report\":{}}}", scenario_name, report.to_json()),
                 Err(error) => {
                     eprintln!("simulation failed for {} / {}: {}", scenario_name, policy.name(), error);
                     std::process::exit(1);
