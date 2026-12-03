@@ -24,7 +24,8 @@
 - The model is illustrative only; no cross-product universal speed ranking or real-hardware Crusade-net speedup is claimed.
 
 ## Current limitations
-- Calibration currently accepts one aggregate timing per resource/node or directed link; no repeated-sample statistics or confidence intervals.
+- Added a host-side CPU microbenchmark and directed TCP transfer probe that emit calibration-compatible rows; repeated-sample mean/median/stddev/p95 are reported separately.
+- Calibration currently consumes one median timing per resource/node or directed link; no repeated-sample distribution is imported into the simulator.
 - Calibration command targets the built-in reference pipeline node/link IDs.
 - Benchmark methodology, workload representativeness and raw sample provenance must be managed externally.
 - Same-direction links are serialized in dispatch order; not a packet-level or fair-share network model.
