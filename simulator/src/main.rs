@@ -1,13 +1,28 @@
+use crusade_net_simulator::analysis::{analyze_sweep, PolicySummary};
 use crusade_net_simulator::scenarios::workload_suite;
-use crusade_net_simulator::sweep::run_parameter_sweep;
+use crusade_net_simulator::sweep::{run_parameter_sweep, SweepRecord};
 use crusade_net_simulator::{simulate, SchedulingPolicy};
 
 fn main() {
     let args: Vec<String> = std::env::args().skip(1).collect();
+    if args.iter().any(|arg| arg == "--analyze-sweep") {
+        let records = run_parameter_sweep().unwrap_or_else(|error| {
+            eprintln!("parameter sweep failed: {error}");
+            std::process::exit(1);
+        });
+        let summaries = analyze_sweep(&records).unwrap_or_else(|error| {
+            eprintln!("sweep analysis failed: {error}");
+            std::process::exit(1);
+        });
+        println!("{}", PolicySummary::csv_header());
+        for summary in summaries { println!("{}", summary.to_csv()); }
+        return;
+    }
+
     if args.iter().any(|arg| arg == "--sweep") {
         match run_parameter_sweep() {
             Ok(records) => {
-                println!("{}", crusade_net_simulator::sweep::SweepRecord::csv_header());
+                println!("{}", SweepRecord::csv_header());
                 for record in records { println!("{}", record.to_csv()); }
             }
             Err(error) => {
