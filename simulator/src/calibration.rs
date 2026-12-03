@@ -136,7 +136,8 @@ mod tests {
     fn invalid_samples_and_unknown_targets_are_rejected() {
         assert!(CalibrationProfile::from_csv("cpu,node-a,0,5").is_err());
         assert!(CalibrationProfile::from_csv("link,a,b,100,4,4").is_err());
-        assert!(CalibrationProfile::from_csv("gpu,node-a,10,5").is_err());
+        let unsupported = CalibrationProfile::from_csv("gpu,node-a,10,5").unwrap();
+        assert!(unsupported.apply(&mut heterogeneous_pipeline()).is_err());
         let profile = CalibrationProfile::from_csv("cpu,missing,10,5").unwrap();
         assert!(profile.apply(&mut heterogeneous_pipeline()).is_err());
     }

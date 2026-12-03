@@ -184,7 +184,7 @@ mod tests {
             record("cpu", "Locality-aware", 80.0),
         ];
         let rows = analyze_sweep(&records).unwrap();
-        let cost = rows.iter().find(|r| r.scope == "ALL" && r.policy == "Cost-aware").unwrap();
+        let cost = rows.iter().find(|r| r.scope == "ALL" && r.policy == "cost-aware").unwrap();
         assert_eq!(cost.configurations, 1);
         assert!((cost.mean_delta_vs_fifo_pct + 20.0).abs() < 1e-9);
         assert_eq!(cost.best_makespan_wins, 1);
