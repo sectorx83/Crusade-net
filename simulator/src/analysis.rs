@@ -56,7 +56,7 @@ pub fn analyze_sweep(records: &[SweepRecord]) -> Result<Vec<PolicySummary>, Stri
     let mut config_counts: HashMap<String, usize> = HashMap::new();
 
     for group in by_config.values() {
-        let fifo = group.iter().find(|r| r.report.policy == "FIFO")
+        let fifo = group.iter().find(|r| r.report.policy.eq_ignore_ascii_case("fifo"))
             .map(|r| r.report.makespan_ms);
         let best = group.iter().map(|r| r.report.makespan_ms)
             .fold(f64::INFINITY, f64::min);
