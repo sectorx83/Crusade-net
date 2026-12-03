@@ -72,12 +72,13 @@ These are planned areas, not claims that implementation already exists.
 - [Architecture overview](docs/architecture/overview.md)
 - [Research agenda](docs/research/agenda.md)
 - [Five-year roadmap](docs/roadmap/README.md)
-- [Patent-style technical disclosure](PATENT.md)
 
-## Licensing and patent notice
+## Licensing
 
-Source code and documentation are distributed under the Apache License 2.0 in [LICENSE](LICENSE). [PATENT.md](PATENT.md) is a technical invention-disclosure-style document, not a patent grant, patent application, legal opinion or assertion that any invention is novel or patentable. The Apache License has its own patent provisions; read it before reusing contributions.
+Crusade-net is distributed under the **Crusade-net Community Research License (CRL-1.0)** in [LICENSE](LICENSE). This is a custom, restrictive source-available licence, not an OSI-approved open-source licence. It permits private, non-commercial research and experimentation under stated conditions. Commercial use, redistribution, and publication of modified versions require prior written permission from the applicable rights holder. Review the complete licence before using the project.
+
+The licence is a project-use policy, not a patent filing or a statement that GHOSTNET is patented or patentable. Third-party files may carry separate terms.
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). Research proposals should include a falsifiable hypothesis, baseline, workload, measurement plan and limitations.
+See [CONTRIBUTING.md](CONTRIBUTING.md). Research proposals should include a falsifiable hypothesis, baseline, workload, measurement plan and limitations. Contributions are subject to the terms in [LICENSE](LICENSE).
