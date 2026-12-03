@@ -82,7 +82,7 @@ cargo run -p crusade-net-simulator
 cargo test --workspace
 ```
 
-See the [simulator guide](simulator/README.md) for model assumptions and limitations. The [performance landscape](benchmarks/landscape/README.md) includes a clearly labeled single-PC versus multi-PC cluster model, with compute-bound and communication-bound scaling graphs. These are illustrative assumptions, not measured speedups.
+See the [simulator guide](simulator/README.md) for model assumptions and limitations. The [performance landscape](benchmarks/landscape/README.md) includes a clearly labeled single-PC versus multi-PC cluster model, with compute-bound and communication-bound scaling graphs. These are illustrative assumptions, not measured speedups. A local [host benchmark utility](benchmarks/host/README.md) now measures a repeatable CPU kernel and directed TCP transfers to begin collecting real calibration data.
 
 ### Initial synthetic result
 
