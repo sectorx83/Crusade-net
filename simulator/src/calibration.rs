@@ -4,6 +4,8 @@
 //! cpu,<node_id>,<reference_task_ms>,<measured_task_ms>
 //! gpu,<node_id>,<reference_task_ms>,<measured_task_ms>
 //! link,<from_node>,<to_node>,<bytes>,<elapsed_ms>,<measured_latency_ms>
+use std::collections::HashSet;
+
 use crate::model::Cluster;
 
 #[derive(Clone, Debug)]
@@ -21,6 +23,7 @@ impl CalibrationProfile {
     /// Parse a strict, headerless CSV profile. Blank lines and # comments are ignored.
     pub fn from_csv(input: &str) -> Result<Self, String> {
         let mut measurements = Vec::new();
+        let mut targets = HashSet::new();
         for (line_idx, raw) in input.lines().enumerate() {
             let line = raw.trim();
             if line.is_empty() || line.starts_with('#') { continue; }
@@ -52,6 +55,13 @@ impl CalibrationProfile {
                 }
                 _ => return Err(format!("line {line_no}: expected cpu/gpu node row (4 fields) or link row (6 fields)")),
             };
+            let target_key = match &measurement {
+                Measurement::Compute { node, resource, .. } => format!("{resource}:{node}"),
+                Measurement::Link { from, to, .. } => format!("link:{from}:{to}"),
+            };
+            if !targets.insert(target_key.clone()) {
+                return Err(format!("line {line_no}: duplicate calibration target {target_key}"));
+            }
             measurements.push(measurement);
         }
         if measurements.is_empty() { return Err("calibration profile contains no measurements".to_owned()); }
@@ -61,10 +71,13 @@ impl CalibrationProfile {
     /// Apply measurements to matching node and directed-link entries in a cluster.
     /// Unmentioned hardware retains its existing model parameters.
     pub fn apply(&self, cluster: &mut Cluster) -> Result<(), String> {
+        // Apply to a candidate copy so a late invalid row cannot leave the caller's
+        // cluster partially calibrated.
+        let mut candidate = cluster.clone();
         for measurement in &self.measurements {
             match measurement {
                 Measurement::Compute { node, resource, reference_ms, measured_ms } => {
-                    let target = cluster.nodes.iter_mut().find(|n| n.id == *node)
+                    let target = candidate.nodes.iter_mut().find(|n| n.id == *node)
                         .ok_or_else(|| format!("calibration references unknown node {node}"))?;
                     let factor = reference_ms / measured_ms;
                     match resource.as_str() {
@@ -76,14 +89,16 @@ impl CalibrationProfile {
                     }
                 }
                 Measurement::Link { from, to, bytes, elapsed_ms, latency_ms } => {
-                    let target = cluster.links.iter_mut().find(|l| l.from == *from && l.to == *to)
+                    let target = candidate.links.iter_mut().find(|l| l.from == *from && l.to == *to)
                         .ok_or_else(|| format!("calibration references unknown directed link {from} -> {to}"))?;
                     target.latency_ms = *latency_ms;
                     target.bandwidth_bytes_per_ms = *bytes as f64 / (elapsed_ms - latency_ms);
                 }
             }
         }
-        cluster.validate()
+        candidate.validate()?;
+        *cluster = candidate;
+        Ok(())
     }
 
     pub fn measurement_count(&self) -> usize { self.measurements.len() }
@@ -140,6 +155,28 @@ mod tests {
         assert!(unsupported.apply(&mut heterogeneous_pipeline()).is_err());
         let profile = CalibrationProfile::from_csv("cpu,missing,10,5").unwrap();
         assert!(profile.apply(&mut heterogeneous_pipeline()).is_err());
+    }
+
+    #[test]
+    fn duplicate_targets_are_rejected() {
+        assert!(CalibrationProfile::from_csv(
+            "cpu,node-a,100,50\ncpu,node-a,100,40"
+        ).unwrap_err().contains("duplicate calibration target"));
+        assert!(CalibrationProfile::from_csv(
+            "link,node-a,node-b,1000,5,1\nlink,node-a,node-b,2000,8,1"
+        ).unwrap_err().contains("duplicate calibration target"));
+    }
+
+    #[test]
+    fn failed_application_is_transactional() {
+        let profile = CalibrationProfile::from_csv(
+            "cpu,node-a,100,50\ncpu,missing-node,100,50"
+        ).unwrap();
+        let mut cluster = heterogeneous_pipeline();
+        let before = cluster.nodes.iter().find(|n| n.id == "node-a").unwrap().cpu_speed;
+        assert!(profile.apply(&mut cluster).is_err());
+        let after = cluster.nodes.iter().find(|n| n.id == "node-a").unwrap().cpu_speed;
+        assert_eq!(before, after);
     }
 
     #[test]
