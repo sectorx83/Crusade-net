@@ -11,7 +11,7 @@
 - Nine deterministic workload scenarios.
 - External input and intermediate dependency-output transfers.
 - Same-direction link reservation and queue-wait accounting.
-- Scenario CSV, parameter sweep CSV and matched policy-analysis CSV.
+- Scenario CSV, parameter sweep CSV and matched policy-analysis CSV; analysis rejects duplicate policy rows and invalid makespans per configuration.
 - 48 parameter configurations per scenario, 2,160 policy observations.
 - Strict calibration CSV importer for measured CPU/GPU task times and directed-link throughput/latency.
 - Calibration validation for invalid values, unknown targets and unsupported node resources.
@@ -34,7 +34,7 @@
 - No production coordinator, real worker runtime or GPU execution backend.
 
 ## Phase 1 exit criteria
-1. Deterministic simulator tests and CI. **Previously passed for simulator/sweep; current analysis/calibration revision requires CI validation.**
+1. Deterministic simulator tests and CI. **Passed after calibration and sweep-analysis validation changes (GitHub Actions run #52).**
 2. Validate invalid topology and dependency cycles. **Covered by tests.**
 3. Validate CPU/GPU resource accounting. **Covered by tests.**
 4. Exercise workload families and machine-readable output. **Implemented.**
