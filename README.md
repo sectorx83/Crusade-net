@@ -58,7 +58,7 @@ The web dashboard is a **control and monitoring interface**, not a compute engin
 4. **Execute** through the appropriate CPU or accelerator backend.
 5. **Validate** outputs before marking dependent work complete.
 
-This is the intended production lifecycle. The current simulator implements only an initial subset of it.
+This is the intended production lifecycle. The current simulator implements only an initial subset of it. A strict calibration importer can apply measured CPU task times and directed-link throughput/latency to the built-in reference topology; it does not discover hardware or validate model accuracy automatically.
 
 ## What exists today
 
@@ -121,7 +121,7 @@ See the [research agenda](docs/research/agenda.md) and [related-work map](docs/r
 | Stage | Focus | Status |
 |---|---|---|
 | 00 | Research framing and repository foundations | Complete |
-| 01 | Formal model, simulator and scheduling baselines | In progress |
+| 01 | Formal model, simulator, scheduling baselines and initial calibration path | In progress |
 | 02 | Workload graph compiler and cost model | Planned |
 | 03 | Coordinator and real CPU workers | Planned |
 | 04 | Data plane, transport and recovery | Planned |
