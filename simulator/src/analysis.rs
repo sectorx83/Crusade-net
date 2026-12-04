@@ -55,7 +55,25 @@ pub fn analyze_sweep(records: &[SweepRecord]) -> Result<Vec<PolicySummary>, Stri
     let mut wins: HashMap<(String, String), usize> = HashMap::new();
     let mut config_counts: HashMap<String, usize> = HashMap::new();
 
-    for group in by_config.values() {
+    for (key, group) in &by_config {
+        // A matched configuration may contain at most one observation per policy.
+        // Duplicate rows would otherwise inflate win counts and distort the mean.
+        let mut seen_policies = std::collections::HashSet::new();
+        for record in group {
+            if !record.report.makespan_ms.is_finite() || record.report.makespan_ms <= 0.0 {
+                return Err(format!(
+                    "configuration {:?} contains a non-positive or non-finite makespan",
+                    key
+                ));
+            }
+            let policy_key = record.report.policy.to_ascii_lowercase();
+            if !seen_policies.insert(policy_key.clone()) {
+                return Err(format!(
+                    "configuration {:?} contains duplicate policy observation {}",
+                    key, record.report.policy
+                ));
+            }
+        }
         let fifo = group.iter().find(|r| r.report.policy.eq_ignore_ascii_case("fifo"))
             .map(|r| r.report.makespan_ms);
         let best = group.iter().map(|r| r.report.makespan_ms)
@@ -198,5 +216,21 @@ mod tests {
         assert!(analyze_sweep(&[]).is_err());
         let values = [10.0, 20.0, 30.0, 40.0];
         assert_eq!(percentile(&values, 0.95), 40.0);
+    }
+
+    #[test]
+    fn analysis_rejects_duplicate_policy_observations_per_configuration() {
+        let records = vec![
+            record("cpu", "fifo", 100.0),
+            record("cpu", "FIFO", 90.0),
+            record("cpu", "cost-aware", 80.0),
+        ];
+        assert!(analyze_sweep(&records).unwrap_err().contains("duplicate policy observation"));
+    }
+
+    #[test]
+    fn analysis_rejects_invalid_makespans() {
+        let records = vec![record("cpu", "fifo", f64::INFINITY)];
+        assert!(analyze_sweep(&records).unwrap_err().contains("makespan"));
     }
 }
