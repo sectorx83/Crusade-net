@@ -70,10 +70,10 @@ The Rust simulator models a synthetic cluster containing heterogeneous nodes, CP
 |---|---|
 | Workload representation | Tasks, dependencies and resource requirements |
 | Resource model | CPU/GPU slots and normalized speed factors |
-| Network model | Direct-link latency, bandwidth and input transfer |
-| Scheduling baselines | FIFO, round-robin, capability-aware and locality-aware |
+| Network model | Direct-link latency, bandwidth, external inputs and dependency-output transfers |
+| Scheduling baselines | FIFO, round-robin, capability-aware, locality-aware and cost-aware |
 | Metrics | Makespan, model-relative speedup, efficiency, utilization and transferred bytes |
-| Validation | Six automated tests and GitHub Actions CI |
+| Validation | Rust regression tests and GitHub Actions CI |
 
 **Run locally**
 
