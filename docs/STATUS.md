@@ -50,3 +50,7 @@
 - No external workload submission protocol exists yet.
 
 No current result is a physical hardware benchmark. Do not report a hardware speedup until calibrated measurements and validation against real execution are available.
+
+
+## Latest validation
+GitHub Actions run #63 completed successfully on the contract validation regression revision. The workflow passed workspace tests, host benchmark CLI smoke test, multi-workload CSV experiment and the parameter-sweep CSV row-count check.
