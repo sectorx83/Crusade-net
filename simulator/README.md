@@ -63,3 +63,9 @@ Calibration quality depends on benchmark representativeness, warm-up, thermal st
 
 Synthetic speedups and normalized defaults are not physical measurements. Calibrated results are only as valid as their measurement inputs and model assumptions.
 \n## Versioned workload contract (initial API)\n\nThe `contract` module provides an in-process Rust v1 contract. `WorkloadContract::validate` checks version, bounded graph dimensions, identifier syntax, unique IDs and directed links, dependency references, duplicate edges, cycles, node resource speeds and link parameters. `WorkloadContract::compile` deterministically maps validated descriptors into the simulator's existing `Cluster` model; it does not introduce a second execution model.\n\nLimits are 256 nodes, 65,536 directed links, 100,000 tasks, 1,000,000 dependency edges and 128-byte ASCII identifiers. The compiler preserves descriptor order and task IDs. Version 1 is not yet a JSON/protobuf wire format and must not be treated as an external submission protocol.\n
+
+## Contract API validation boundary
+
+`WorkloadContract` is a Rust API, not a network-facing parser. Validation is bounded before graph traversal: at most 256 nodes, 65,536 directed links, 100,000 tasks, 1,000,000 dependency edges and 128-byte ASCII identifiers. The compiler preserves descriptor order and task IDs. Resource support and enabled-resource speed checks are delegated to the canonical `Cluster::validate` implementation after contract-specific graph checks.
+
+There is no committed JSON or Protocol Buffers schema, parser, or wire-compatibility guarantee yet. Do not accept untrusted external workload payloads through this API until a parser with explicit byte/depth limits and malformed-input tests exists.
