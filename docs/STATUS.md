@@ -1,6 +1,6 @@
 # Project Status
 
-**Phase:** 1 — formal model and simulator  
+**Phase:** 1–2 transition — simulator validation and initial workload contract  
 **Release:** No software release  
 **Implementation status:** Deterministic simulator with nine workload families, five scheduling policies, dependency-output transfers, shared directed-link reservations, reproducible parameter sweeps, matched policy analysis and an import path for measured calibration profiles.
 
@@ -16,6 +16,8 @@
 - Strict calibration CSV importer for measured CPU/GPU task times and directed-link throughput/latency.
 - Calibration validation for invalid values, unknown targets and unsupported node resources.
 - Calibrated reference-pipeline execution across all five policies.
+- Initial bounded in-process v1 workload contract and deterministic compiler into the simulator's canonical model.
+- Contract validation regression coverage for unsupported versions, identifiers, graph bounds, duplicate/missing references, cycles, resource support, invalid speeds, durations and directed-link parameters.
 
 ## Performance evidence
 - Added a sourced external benchmark landscape for Ray Data, Daft, Dask, Spark and Slurm.
@@ -41,5 +43,10 @@
 5. Model dependency outputs and shared-link contention. **First-order reservation model implemented.**
 6. Compare policies over repeatable sweeps and matched summaries. **Implemented.**
 7. Import measured hardware parameters. **Initial strict calibration profile path implemented; physical calibration experiments not yet performed.**
+
+## Phase 2 progress
+- **Implemented:** typed in-process v1 contract, bounded validation and deterministic compilation.
+- **Pending:** external serialization format, schema/version compatibility policy, parser fixtures and malformed-input tests, plus parity tests for serialized and in-process compilation.
+- No external workload submission protocol exists yet.
 
 No current result is a physical hardware benchmark. Do not report a hardware speedup until calibrated measurements and validation against real execution are available.
