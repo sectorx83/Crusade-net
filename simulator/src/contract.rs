@@ -228,6 +228,37 @@ mod tests {
     }
 
     #[test]
+    fn rejects_resource_and_link_parameters_that_cannot_execute() {
+        let mut contract = fixture();
+        contract.nodes[0].cpu_speed = f64::NAN;
+        assert!(contract.validate().unwrap_err().contains("invalid speed"));
+
+        let mut contract = fixture();
+        contract.nodes[0].cpu_slots = 0;
+        assert!(contract.validate().unwrap_err().contains("no node supports"));
+
+        let mut contract = fixture();
+        contract.nodes.push(NodeDescriptor { id: "worker-2".into(), cpu_slots: 1, gpu_slots: 0, cpu_speed: 1.0, gpu_speed: 1.0, memory_bytes: 0 });
+        contract.links.push(LinkDescriptor { from: "worker-1".into(), to: "worker-2".into(), bandwidth_bytes_per_ms: f64::INFINITY, latency_ms: 0.0 });
+        assert!(contract.validate().unwrap_err().contains("invalid link"));
+
+        let mut contract = fixture();
+        contract.links.push(LinkDescriptor { from: "worker-1".into(), to: "missing".into(), bandwidth_bytes_per_ms: 1.0, latency_ms: 0.0 });
+        assert!(contract.validate().unwrap_err().contains("invalid link"));
+    }
+
+    #[test]
+    fn rejects_non_finite_task_duration_and_duplicate_task_ids() {
+        let mut contract = fixture();
+        contract.tasks[0].duration_ms = f64::INFINITY;
+        assert!(contract.validate().unwrap_err().contains("duration"));
+
+        let mut contract = fixture();
+        contract.tasks[1].id = contract.tasks[0].id;
+        assert!(contract.validate().unwrap_err().contains("duplicate task"));
+    }
+
+    #[test]
     fn rejects_graphs_over_declared_limits() {
         let mut contract = fixture();
         contract.nodes = (0..=MAX_NODES).map(|i| NodeDescriptor {
