@@ -7,7 +7,7 @@
 ### A research project in workload-aware heterogeneous computing.
 
 [![Rust](https://img.shields.io/badge/core-Rust-000000?style=flat-square&logo=rust)](https://www.rust-lang.org/)
-[![Phase](https://img.shields.io/badge/phase-01%20%7C%20simulator-0f766e?style=flat-square)](docs/STATUS.md)
+[![Phase](https://img.shields.io/badge/phase-01--02%20%7C%20simulator%20%2B%20contract-0f766e?style=flat-square)](docs/STATUS.md)
 [![CI](https://img.shields.io/github/actions/workflow/status/sectorx83/Crusade-net/rust.yml?branch=main&style=flat-square&label=CI)](https://github.com/sectorx83/Crusade-net/actions)
 [![License](https://img.shields.io/badge/license-CRL--1.0-475569?style=flat-square)](LICENSE)
 
@@ -122,14 +122,14 @@ See the [research agenda](docs/research/agenda.md) and [related-work map](docs/r
 |---|---|---|
 | 00 | Research framing and repository foundations | Complete |
 | 01 | Formal model, simulator, scheduling baselines and initial calibration path | In progress |
-| 02 | Workload graph compiler and cost model | Planned |
+| 02 | Workload graph compiler, versioned contract and cost model | Initial in-process v1 contract/compiler implemented; external wire format pending |
 | 03 | Coordinator and real CPU workers | Planned |
 | 04 | Data plane, transport and recovery | Planned |
 | 05 | GPU backend and heterogeneous execution | Planned |
 | 06 | Browser dashboard, observability and deployment | Planned |
 | 07 | Controlled multi-node evaluation | Planned |
 
-The full roadmap is in [docs/roadmap](docs/roadmap/README.md).
+Phase 02 has started with a bounded, typed in-process workload contract and deterministic compiler. External serialization and compatibility guarantees remain unfinished. The full roadmap is in [docs/roadmap](docs/roadmap/README.md).
 
 ## Repository map
 
