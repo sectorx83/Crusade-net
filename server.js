@@ -56,4 +56,5 @@ app.get("/api/usage",auth,async(_q,r)=>{try{const {out}=await allEntries();const
 app.get("/healthz",(_q,r)=>r.json({ok:true,service:"srxcloud",storage:"vercel-blob-private"}));
 app.use(express.static("public",{maxAge:"1h"}));app.get("*",(_q,r)=>r.sendFile(path.resolve("public/index.html")));
 app.use((e,_q,r,_n)=>{if(e instanceof multer.MulterError)return r.status(e.code==="LIMIT_FILE_SIZE"?413:400).json({error:e.code==="LIMIT_FILE_SIZE"?"File exceeds upload limit.":e.message});fail(r,e);});
-const port=Number(process.env.PORT||10000);app.listen(port,"0.0.0.0",()=>console.log("SRXCloud listening on "+port+"; persistent private Blob storage enabled"));
+export default app;
+if(!process.env.VERCEL){const port=Number(process.env.PORT||10000);app.listen(port,"0.0.0.0",()=>console.log("SRXCloud listening on "+port+"; persistent private Blob storage enabled"));}
